@@ -1,0 +1,16 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_3507_ERC6372Utils {
+label = "ERC6372Utils"
+"3507_timestampClockMode" [label="timestampClockMode"]
+"3507_blockNumberClockMode" [label="blockNumberClockMode"]
+"3507_timestampClockMode" -> "3507_timestampClockMode"
+"3507_blockNumberClockMode" -> "3507_blockNumberClockMode"
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"revert ERC6372InconsistentClock()" 
+"3507_blockNumberClockMode" -> "revert ERC6372InconsistentClock()"
+"3507_timestampClockMode" -> "revert ERC6372InconsistentClock()"
+}
+}

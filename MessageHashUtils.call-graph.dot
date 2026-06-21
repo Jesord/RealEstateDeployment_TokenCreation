@@ -1,0 +1,44 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_6556_MessageHashUtils {
+label = "MessageHashUtils"
+"6556_toTypedDataHash" [label="toTypedDataHash"]
+"6556_toDomainTypeHash" [label="toDomainTypeHash"]
+"6556_toEthSignedMessageHash" [label="toEthSignedMessageHash"]
+"6556_toDataWithIntendedValidatorHash" [label="toDataWithIntendedValidatorHash"]
+"6556_toDomainSeparator" [label="toDomainSeparator"]
+"6556_toDomainSeparator" -> "6556_toDomainSeparator"
+"6556_toDomainSeparator" -> "6556_toDomainTypeHash"
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"keccak256(uint256,uint256)" 
+"mload(uint256)" 
+"mstore(uint256,uint256)" 
+"revert ERC5267ExtensionsNotSupported()" 
+"mstore8(uint256,uint256)" 
+"keccak256(bytes)" 
+"bytes.concat()" 
+"abi.encodePacked()" 
+"6556_toEthSignedMessageHash" -> "keccak256(uint256,uint256)"
+"6556_toDataWithIntendedValidatorHash" -> "keccak256(uint256,uint256)"
+"6556_toDomainTypeHash" -> "mload(uint256)"
+"6556_toTypedDataHash" -> "mload(uint256)"
+"6556_toTypedDataHash" -> "mstore(uint256,uint256)"
+"6556_toDataWithIntendedValidatorHash" -> "abi.encodePacked()"
+"6556_toDataWithIntendedValidatorHash" -> "mstore(uint256,uint256)"
+"6556_toEthSignedMessageHash" -> "mstore(uint256,uint256)"
+"6556_toDomainTypeHash" -> "keccak256(uint256,uint256)"
+"6556_toDomainSeparator" -> "mstore(uint256,uint256)"
+"6556_toDomainTypeHash" -> "revert ERC5267ExtensionsNotSupported()"
+"6556_toDomainTypeHash" -> "mstore(uint256,uint256)"
+"6556_toTypedDataHash" -> "keccak256(uint256,uint256)"
+"6556_toDomainSeparator" -> "mload(uint256)"
+"6556_toDomainTypeHash" -> "mstore8(uint256,uint256)"
+"6556_toDomainSeparator" -> "keccak256(bytes)"
+"6556_toDomainSeparator" -> "keccak256(uint256,uint256)"
+"6556_toDataWithIntendedValidatorHash" -> "keccak256(bytes)"
+"6556_toEthSignedMessageHash" -> "bytes.concat()"
+"6556_toEthSignedMessageHash" -> "keccak256(bytes)"
+}
+}

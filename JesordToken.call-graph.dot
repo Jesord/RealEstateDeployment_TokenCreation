@@ -1,0 +1,360 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_193_Ownable {
+label = "Ownable"
+"193_renounceOwnership" [label="renounceOwnership"]
+"193_transferOwnership" [label="transferOwnership"]
+"193_constructor" [label="constructor"]
+"193__checkOwner" [label="_checkOwner"]
+"193_owner" [label="owner"]
+"193__transferOwnership" [label="_transferOwnership"]
+"193_constructor" -> "193__transferOwnership"
+"193_transferOwnership" -> "193__transferOwnership"
+"193__checkOwner" -> "193_owner"
+"193_renounceOwnership" -> "193__transferOwnership"
+"193_transferOwnership" -> "193_onlyOwner"
+"193__checkOwner" -> "193__msgSender"
+"193_renounceOwnership" -> "193_onlyOwner"
+}subgraph cluster_2017_ERC20Votes {
+label = "ERC20Votes"
+"2017__update" [label="_update"]
+"2017__maxSupply" [label="_maxSupply"]
+"2017_checkpoints" [label="checkpoints"]
+"2017_numCheckpoints" [label="numCheckpoints"]
+"2017__getVotingUnits" [label="_getVotingUnits"]
+"2017__getVotingUnits" -> "2017_balanceOf"
+"2017__update" -> "2017_totalSupply"
+"2017__update" -> "2017__maxSupply"
+"2017_numCheckpoints" -> "2017__numCheckpoints"
+"2017_checkpoints" -> "2017__checkpoints"
+"2017__update" -> "2017__update"
+"2017__update" -> "2017__transferVotingUnits"
+}subgraph cluster_3575_Nonces {
+label = "Nonces"
+"3575_nonces" [label="nonces"]
+"3575__useCheckedNonce" [label="_useCheckedNonce"]
+"3575__useNonce" [label="_useNonce"]
+"3575__useCheckedNonce" -> "3575__useNonce"
+}subgraph cluster_929_IERC5267 {
+label = "IERC5267"
+"929_eip712Domain" [label="eip712Domain"]
+}subgraph cluster_1731_ERC20Burnable {
+label = "ERC20Burnable"
+"1731_burn" [label="burn"]
+"1731_burnFrom" [label="burnFrom"]
+"1731_burn" -> "1731__burn"
+"1731_burnFrom" -> "1731__spendAllowance"
+"1731_burnFrom" -> "1731__msgSender"
+"1731_burn" -> "1731__msgSender"
+"1731_burnFrom" -> "1731__burn"
+}subgraph cluster_1607_ERC20 {
+label = "ERC20"
+"1607_constructor" [label="constructor"]
+"1607__approve" [label="_approve"]
+"1607_totalSupply" [label="totalSupply"]
+"1607_allowance" [label="allowance"]
+"1607_approve" [label="approve"]
+"1607_symbol" [label="symbol"]
+"1607_transferFrom" [label="transferFrom"]
+"1607__transfer" [label="_transfer"]
+"1607_decimals" [label="decimals"]
+"1607__update" [label="_update"]
+"1607__burn" [label="_burn"]
+"1607__spendAllowance" [label="_spendAllowance"]
+"1607_transfer" [label="transfer"]
+"1607_balanceOf" [label="balanceOf"]
+"1607_name" [label="name"]
+"1607__mint" [label="_mint"]
+"1607_transferFrom" -> "1607__msgSender"
+"1607_transfer" -> "1607__transfer"
+"1607__spendAllowance" -> "1607__approve"
+"1607__transfer" -> "1607__update"
+"1607_transferFrom" -> "1607__spendAllowance"
+"1607_transferFrom" -> "1607__transfer"
+"1607_transfer" -> "1607__msgSender"
+"1607_approve" -> "1607__approve"
+"1607_approve" -> "1607__msgSender"
+"1607__spendAllowance" -> "1607_allowance"
+"1607__approve" -> "1607__approve"
+"1607__mint" -> "1607__update"
+"1607__burn" -> "1607__update"
+}subgraph cluster_3848_ReentrancyGuard {
+label = "ReentrancyGuard"
+"3848_constructor" [label="constructor"]
+"3848__nonReentrantBeforeView" [label="_nonReentrantBeforeView"]
+"3848__nonReentrantBefore" [label="_nonReentrantBefore"]
+"3848__reentrancyGuardStorageSlot" [label="_reentrancyGuardStorageSlot"]
+"3848__nonReentrantAfter" [label="_nonReentrantAfter"]
+"3848__reentrancyGuardEntered" [label="_reentrancyGuardEntered"]
+"3848__nonReentrantBefore" -> "3848__nonReentrantBeforeView"
+"3848__nonReentrantAfter" -> "3848__reentrancyGuardStorageSlot"
+"3848_constructor" -> "3848__reentrancyGuardStorageSlot"
+"3848__reentrancyGuardEntered" -> "3848__reentrancyGuardStorageSlot"
+"3848__nonReentrantBefore" -> "3848__reentrancyGuardStorageSlot"
+"3848__nonReentrantBeforeView" -> "3848__reentrancyGuardEntered"
+}subgraph cluster_2043_IERC20Metadata {
+label = "IERC20Metadata"
+"2043_name" [label="name"]
+"2043_decimals" [label="decimals"]
+"2043_symbol" [label="symbol"]
+}subgraph cluster_810_Votes {
+label = "Votes"
+"810__transferVotingUnits" [label="_transferVotingUnits"]
+"810_delegate" [label="delegate"]
+"810__getTotalSupply" [label="_getTotalSupply"]
+"810_getVotes" [label="getVotes"]
+"810__validateTimepoint" [label="_validateTimepoint"]
+"810_getPastVotes" [label="getPastVotes"]
+"810_delegates" [label="delegates"]
+"810__getVotingUnits" [label="_getVotingUnits"]
+"810_clock" [label="clock"]
+"810_getPastTotalSupply" [label="getPastTotalSupply"]
+"810__add" [label="_add"]
+"810_delegateBySig" [label="delegateBySig"]
+"810__checkpoints" [label="_checkpoints"]
+"810__numCheckpoints" [label="_numCheckpoints"]
+"810_CLOCK_MODE" [label="CLOCK_MODE"]
+"810__delegate" [label="_delegate"]
+"810__moveDelegateVotes" [label="_moveDelegateVotes"]
+"810__subtract" [label="_subtract"]
+"810__push" [label="_push"]
+"810_getPastVotes" -> "810__validateTimepoint"
+"810__transferVotingUnits" -> "810_delegates"
+"810__transferVotingUnits" -> "810__moveDelegateVotes"
+"810_delegate" -> "810__delegate"
+"810_delegateBySig" -> "810__hashTypedDataV4"
+"810__moveDelegateVotes" -> "810__push"
+"810_delegateBySig" -> "810__delegate"
+"810__delegate" -> "810_delegates"
+"810__delegate" -> "810__getVotingUnits"
+"810__transferVotingUnits" -> "810__push"
+"810__validateTimepoint" -> "810_clock"
+"810__delegate" -> "810__moveDelegateVotes"
+"810_delegateBySig" -> "810__useCheckedNonce"
+"810__push" -> "810_clock"
+"810_delegate" -> "810__msgSender"
+"810_getPastTotalSupply" -> "810__validateTimepoint"
+}subgraph cluster_14510_JesordToken {
+label = "JesordToken"
+"14510_pause" [label="pause"]
+"14510_pendingStakingRewards" [label="pendingStakingRewards"]
+"14510_stake" [label="stake"]
+"14510__getTierLockup" [label="_getTierLockup"]
+"14510_usdToJsd" [label="usdToJsd"]
+"14510_slitherConstructorVariables" [label="slitherConstructorVariables"]
+"14510_getRealEstateIndex" [label="getRealEstateIndex"]
+"14510_getEthUsdPrice" [label="getEthUsdPrice"]
+"14510_nonces" [label="nonces"]
+"14510_setTreasury" [label="setTreasury"]
+"14510__update" [label="_update"]
+"14510_claimVestedTokens" [label="claimVestedTokens"]
+"14510_unpause" [label="unpause"]
+"14510__getTierRewardRate" [label="_getTierRewardRate"]
+"14510_setFeeDiscount" [label="setFeeDiscount"]
+"14510_syncTreasury" [label="syncTreasury"]
+"14510_voluntaryBurn" [label="voluntaryBurn"]
+"14510_getStakeInfo" [label="getStakeInfo"]
+"14510_claimStakingRewards" [label="claimStakingRewards"]
+"14510_createProposal" [label="createProposal"]
+"14510_castVote" [label="castVote"]
+"14510_getInflationRate" [label="getInflationRate"]
+"14510_unstake" [label="unstake"]
+"14510_setTransactionFeeRate" [label="setTransactionFeeRate"]
+"14510_setStakingRewards" [label="setStakingRewards"]
+"14510_jsdToUsd" [label="jsdToUsd"]
+"14510_executeQuarterlyBurn" [label="executeQuarterlyBurn"]
+"14510_slitherConstructorConstantVariables" [label="slitherConstructorConstantVariables"]
+"14510__determineTier" [label="_determineTier"]
+"14510_claimableVested" [label="claimableVested"]
+"14510__safeGetInflationRate" [label="_safeGetInflationRate"]
+"14510_setRealEstateRegistry" [label="setRealEstateRegistry"]
+"14510_constructor" [label="constructor"]
+"14510_mint" [label="mint"]
+"14510__claimStakingRewards" [label="_claimStakingRewards"]
+"14510_executeProposal" [label="executeProposal"]
+"14510_getCirculatingSupply" [label="getCirculatingSupply"]
+"14510_stake" -> "14510__claimStakingRewards"
+"14510_unstake" -> "14510__claimStakingRewards"
+"14510_constructor" -> "14510_constructor"
+"14510_stake" -> "14510_balanceOf"
+"14510_mint" -> "14510_onlyOwner"
+"14510_claimStakingRewards" -> "14510__claimStakingRewards"
+"14510_setFeeDiscount" -> "14510_onlyOwner"
+"14510_stake" -> "14510__safeGetInflationRate"
+"14510__claimStakingRewards" -> "14510_totalSupply"
+"14510_unpause" -> "14510__unpause"
+"14510_executeQuarterlyBurn" -> "14510_totalSupply"
+"14510_setRealEstateRegistry" -> "14510_onlyOwner"
+"14510_createProposal" -> "14510_balanceOf"
+"14510_executeQuarterlyBurn" -> "14510_balanceOf"
+"14510_claimStakingRewards" -> "14510_nonReentrant"
+"14510_voluntaryBurn" -> "14510_balanceOf"
+"14510_getCirculatingSupply" -> "14510_totalSupply"
+"14510_stake" -> "14510__getTierLockup"
+"14510_nonces" -> "14510_nonces"
+"14510_castVote" -> "14510_balanceOf"
+"14510_usdToJsd" -> "14510_getRealEstateIndex"
+"14510_stake" -> "14510__getTierRewardRate"
+"14510_jsdToUsd" -> "14510_getRealEstateIndex"
+"14510_stake" -> "14510__transfer"
+"14510_unstake" -> "14510_nonReentrant"
+"14510_pause" -> "14510_onlyOwner"
+"14510_claimVestedTokens" -> "14510__transfer"
+"14510_voluntaryBurn" -> "14510__burn"
+"14510_executeQuarterlyBurn" -> "14510__burn"
+"14510_executeProposal" -> "14510_onlyOwner"
+"14510_setTransactionFeeRate" -> "14510_onlyOwner"
+"14510__update" -> "14510__update"
+"14510_unstake" -> "14510__transfer"
+"14510_executeQuarterlyBurn" -> "14510_onlyOwner"
+"14510_pause" -> "14510__pause"
+"14510_setTreasury" -> "14510_onlyOwner"
+"14510__claimStakingRewards" -> "14510__mint"
+"14510_constructor" -> "14510__mint"
+"14510_stake" -> "14510__determineTier"
+"14510_setStakingRewards" -> "14510_onlyOwner"
+"14510_claimVestedTokens" -> "14510_nonReentrant"
+"14510_unpause" -> "14510_onlyOwner"
+"14510_stake" -> "14510_nonReentrant"
+"14510_stake" -> "14510_whenNotPaused"
+"14510_mint" -> "14510_totalSupply"
+"14510_mint" -> "14510__mint"
+}subgraph cluster_6385_EIP712 {
+label = "EIP712"
+"6385_constructor" [label="constructor"]
+"6385_eip712Domain" [label="eip712Domain"]
+"6385__hashTypedDataV4" [label="_hashTypedDataV4"]
+"6385__domainSeparatorV4" [label="_domainSeparatorV4"]
+"6385__EIP712Name" [label="_EIP712Name"]
+"6385__EIP712Version" [label="_EIP712Version"]
+"6385__buildDomainSeparator" [label="_buildDomainSeparator"]
+"6385_constructor" -> "6385__buildDomainSeparator"
+"6385__domainSeparatorV4" -> "6385__buildDomainSeparator"
+"6385__hashTypedDataV4" -> "6385__domainSeparatorV4"
+"6385_eip712Domain" -> "6385__EIP712Name"
+"6385_eip712Domain" -> "6385__EIP712Version"
+}subgraph cluster_276_IVotes {
+label = "IVotes"
+"276_delegate" [label="delegate"]
+"276_delegates" [label="delegates"]
+"276_getVotes" [label="getVotes"]
+"276_delegateBySig" [label="delegateBySig"]
+"276_getPastTotalSupply" [label="getPastTotalSupply"]
+"276_getPastVotes" [label="getPastVotes"]
+}subgraph cluster_1685_IERC20 {
+label = "IERC20"
+"1685_transfer" [label="transfer"]
+"1685_totalSupply" [label="totalSupply"]
+"1685_balanceOf" [label="balanceOf"]
+"1685_approve" [label="approve"]
+"1685_transferFrom" [label="transferFrom"]
+"1685_allowance" [label="allowance"]
+}subgraph cluster_3735_Pausable {
+label = "Pausable"
+"3735__requirePaused" [label="_requirePaused"]
+"3735__unpause" [label="_unpause"]
+"3735_paused" [label="paused"]
+"3735__requireNotPaused" [label="_requireNotPaused"]
+"3735__pause" [label="_pause"]
+"3735__requirePaused" -> "3735_paused"
+"3735__unpause" -> "3735__msgSender"
+"3735__pause" -> "3735__msgSender"
+"3735__requireNotPaused" -> "3735_paused"
+"3735__pause" -> "3735_whenNotPaused"
+"3735__unpause" -> "3735_whenPaused"
+}subgraph cluster_3386_Context {
+label = "Context"
+"3386__msgSender" [label="_msgSender"]
+"3386__msgData" [label="_msgData"]
+"3386__contextSuffixLength" [label="_contextSuffixLength"]
+}subgraph cluster_955_IERC6372 {
+label = "IERC6372"
+"955_clock" [label="clock"]
+"955_CLOCK_MODE" [label="CLOCK_MODE"]
+}subgraph cluster_1885_ERC20Permit {
+label = "ERC20Permit"
+"1885_nonces" [label="nonces"]
+"1885_permit" [label="permit"]
+"1885_DOMAIN_SEPARATOR" [label="DOMAIN_SEPARATOR"]
+"1885_constructor" [label="constructor"]
+"1885_permit" -> "1885__hashTypedDataV4"
+"1885_permit" -> "1885__approve"
+"1885_DOMAIN_SEPARATOR" -> "1885__domainSeparatorV4"
+"1885_constructor" -> "1885_constructor"
+"1885_nonces" -> "1885_nonces"
+"1885_permit" -> "1885__useNonce"
+}subgraph cluster_2079_IERC20Permit {
+label = "IERC20Permit"
+"2079_DOMAIN_SEPARATOR" [label="DOMAIN_SEPARATOR"]
+"2079_permit" [label="permit"]
+"2079_nonces" [label="nonces"]
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"revert ERC20InvalidReceiver(address)" 
+"revert ReentrancyGuardReentrantCall()" 
+"abi.encode()" 
+"revert ERC2612InvalidSigner(address,address)" 
+"revert ERC20InsufficientBalance(address,uint256,uint256)" 
+"revert ERC2612ExpiredSignature(uint256)" 
+"revert OwnableInvalidOwner(address)" 
+"revert ERC20InvalidSender(address)" 
+"revert ExpectedPause()" 
+"revert EnforcedPause()" 
+"revert ERC20InvalidApprover(address)" 
+"require(bool,string)" 
+"revert OwnableUnauthorizedAccount(address)" 
+"revert ERC20InvalidSpender(address)" 
+"revert ERC20InsufficientAllowance(address,uint256,uint256)" 
+"revert ERC20ExceededSafeSupply(uint256,uint256)" 
+"revert ERC5805FutureLookup(uint256,uint48)" 
+"revert InvalidAccountNonce(address,uint256)" 
+"keccak256(bytes)" 
+"revert VotesExpiredSignature(uint256)" 
+"3735__requirePaused" -> "revert ExpectedPause()"
+"14510_claimVestedTokens" -> "require(bool,string)"
+"2017__update" -> "revert ERC20ExceededSafeSupply(uint256,uint256)"
+"14510_setRealEstateRegistry" -> "require(bool,string)"
+"1885_permit" -> "revert ERC2612ExpiredSignature(uint256)"
+"1607__approve" -> "revert ERC20InvalidApprover(address)"
+"14510_setTransactionFeeRate" -> "require(bool,string)"
+"1885_permit" -> "keccak256(bytes)"
+"193_transferOwnership" -> "revert OwnableInvalidOwner(address)"
+"14510_executeProposal" -> "require(bool,string)"
+"6385_constructor" -> "keccak256(bytes)"
+"14510_setTreasury" -> "require(bool,string)"
+"14510_castVote" -> "require(bool,string)"
+"810_delegateBySig" -> "revert VotesExpiredSignature(uint256)"
+"810__validateTimepoint" -> "revert ERC5805FutureLookup(uint256,uint48)"
+"1607__approve" -> "revert ERC20InvalidSpender(address)"
+"6385__buildDomainSeparator" -> "abi.encode()"
+"14510_executeQuarterlyBurn" -> "require(bool,string)"
+"3575__useCheckedNonce" -> "revert InvalidAccountNonce(address,uint256)"
+"1607__update" -> "revert ERC20InsufficientBalance(address,uint256,uint256)"
+"14510_getEthUsdPrice" -> "require(bool,string)"
+"14510_mint" -> "require(bool,string)"
+"14510_syncTreasury" -> "require(bool,string)"
+"1607__transfer" -> "revert ERC20InvalidSender(address)"
+"193__checkOwner" -> "revert OwnableUnauthorizedAccount(address)"
+"14510_voluntaryBurn" -> "require(bool,string)"
+"1607__spendAllowance" -> "revert ERC20InsufficientAllowance(address,uint256,uint256)"
+"14510_setFeeDiscount" -> "require(bool,string)"
+"6385__buildDomainSeparator" -> "keccak256(bytes)"
+"1885_permit" -> "revert ERC2612InvalidSigner(address,address)"
+"14510_claimStakingRewards" -> "require(bool,string)"
+"193_constructor" -> "revert OwnableInvalidOwner(address)"
+"810_delegateBySig" -> "keccak256(bytes)"
+"1607__mint" -> "revert ERC20InvalidReceiver(address)"
+"14510_unstake" -> "require(bool,string)"
+"1607__burn" -> "revert ERC20InvalidSender(address)"
+"3848__nonReentrantBeforeView" -> "revert ReentrancyGuardReentrantCall()"
+"1607__transfer" -> "revert ERC20InvalidReceiver(address)"
+"14510_getRealEstateIndex" -> "require(bool,string)"
+"810_delegateBySig" -> "abi.encode()"
+"14510_getInflationRate" -> "require(bool,string)"
+"14510_createProposal" -> "require(bool,string)"
+"3735__requireNotPaused" -> "revert EnforcedPause()"
+"14510_stake" -> "require(bool,string)"
+"1885_permit" -> "abi.encode()"
+}
+}

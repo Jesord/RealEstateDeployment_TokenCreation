@@ -1,0 +1,16 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_10134_SignedMath {
+label = "SignedMath"
+"10134_abs" [label="abs"]
+"10134_max" [label="max"]
+"10134_min" [label="min"]
+"10134_average" [label="average"]
+"10134_ternary" [label="ternary"]
+"10134_max" -> "10134_ternary"
+"10134_min" -> "10134_ternary"
+}subgraph cluster_solidity {
+label = "[Solidity]"
+}
+}

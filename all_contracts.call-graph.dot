@@ -1,0 +1,1062 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_9990_SafeCast {
+label = "SafeCast"
+"9990_toUint240" [label="toUint240"]
+"9990_toInt16" [label="toInt16"]
+"9990_toInt224" [label="toInt224"]
+"9990_toUint80" [label="toUint80"]
+"9990_toUint224" [label="toUint224"]
+"9990_toUint88" [label="toUint88"]
+"9990_toUint72" [label="toUint72"]
+"9990_toUint96" [label="toUint96"]
+"9990_toUint184" [label="toUint184"]
+"9990_toInt176" [label="toInt176"]
+"9990_toInt120" [label="toInt120"]
+"9990_toUint16" [label="toUint16"]
+"9990_toInt136" [label="toInt136"]
+"9990_toUint192" [label="toUint192"]
+"9990_toUint112" [label="toUint112"]
+"9990_toInt256" [label="toInt256"]
+"9990_toInt88" [label="toInt88"]
+"9990_toInt248" [label="toInt248"]
+"9990_toInt144" [label="toInt144"]
+"9990_toInt112" [label="toInt112"]
+"9990_toUint48" [label="toUint48"]
+"9990_toUint160" [label="toUint160"]
+"9990_toInt152" [label="toInt152"]
+"9990_toInt208" [label="toInt208"]
+"9990_toInt232" [label="toInt232"]
+"9990_toInt8" [label="toInt8"]
+"9990_toUint232" [label="toUint232"]
+"9990_toUint" [label="toUint"]
+"9990_toUint56" [label="toUint56"]
+"9990_toInt32" [label="toInt32"]
+"9990_toUint40" [label="toUint40"]
+"9990_toInt48" [label="toInt48"]
+"9990_toInt184" [label="toInt184"]
+"9990_toInt200" [label="toInt200"]
+"9990_toInt24" [label="toInt24"]
+"9990_toUint104" [label="toUint104"]
+"9990_toUint32" [label="toUint32"]
+"9990_toInt240" [label="toInt240"]
+"9990_toUint152" [label="toUint152"]
+"9990_toUint128" [label="toUint128"]
+"9990_toUint144" [label="toUint144"]
+"9990_toInt56" [label="toInt56"]
+"9990_toInt64" [label="toInt64"]
+"9990_toUint216" [label="toUint216"]
+"9990_toUint136" [label="toUint136"]
+"9990_toUint120" [label="toUint120"]
+"9990_toInt128" [label="toInt128"]
+"9990_toInt168" [label="toInt168"]
+"9990_toUint168" [label="toUint168"]
+"9990_toUint256" [label="toUint256"]
+"9990_toInt192" [label="toInt192"]
+"9990_toInt80" [label="toInt80"]
+"9990_toUint8" [label="toUint8"]
+"9990_toInt40" [label="toInt40"]
+"9990_toInt104" [label="toInt104"]
+"9990_toUint200" [label="toUint200"]
+"9990_toUint176" [label="toUint176"]
+"9990_toInt72" [label="toInt72"]
+"9990_toUint24" [label="toUint24"]
+"9990_toInt160" [label="toInt160"]
+"9990_toUint64" [label="toUint64"]
+"9990_toInt96" [label="toInt96"]
+"9990_toInt216" [label="toInt216"]
+"9990_toUint208" [label="toUint208"]
+"9990_toUint248" [label="toUint248"]
+}subgraph cluster_3848_ReentrancyGuard {
+label = "ReentrancyGuard"
+"3848_constructor" [label="constructor"]
+"3848__nonReentrantBeforeView" [label="_nonReentrantBeforeView"]
+"3848__nonReentrantBefore" [label="_nonReentrantBefore"]
+"3848__reentrancyGuardStorageSlot" [label="_reentrancyGuardStorageSlot"]
+"3848__nonReentrantAfter" [label="_nonReentrantAfter"]
+"3848__reentrancyGuardEntered" [label="_reentrancyGuardEntered"]
+"3848__nonReentrantBefore" -> "3848__nonReentrantBeforeView"
+"3848__nonReentrantAfter" -> "3848__reentrancyGuardStorageSlot"
+"3848_constructor" -> "3848__reentrancyGuardStorageSlot"
+"3848__reentrancyGuardEntered" -> "3848__reentrancyGuardStorageSlot"
+"3848__nonReentrantBefore" -> "3848__reentrancyGuardStorageSlot"
+"3848__nonReentrantBeforeView" -> "3848__reentrancyGuardEntered"
+}subgraph cluster_6158_ECDSA {
+label = "ECDSA"
+"6158__throwError" [label="_throwError"]
+"6158_tryRecover" [label="tryRecover"]
+"6158_recoverCalldata" [label="recoverCalldata"]
+"6158_parseCalldata" [label="parseCalldata"]
+"6158_parse" [label="parse"]
+"6158_tryRecoverCalldata" [label="tryRecoverCalldata"]
+"6158_recover" [label="recover"]
+"6158_recoverCalldata" -> "6158__throwError"
+"6158_tryRecover" -> "6158_tryRecover"
+"6158_tryRecoverCalldata" -> "6158_tryRecover"
+"6158_recover" -> "6158__throwError"
+"6158_recoverCalldata" -> "6158_tryRecoverCalldata"
+"6158_recover" -> "6158_tryRecover"
+}subgraph cluster_276_IVotes {
+label = "IVotes"
+"276_delegate" [label="delegate"]
+"276_delegates" [label="delegates"]
+"276_getVotes" [label="getVotes"]
+"276_delegateBySig" [label="delegateBySig"]
+"276_getPastTotalSupply" [label="getPastTotalSupply"]
+"276_getPastVotes" [label="getPastVotes"]
+}subgraph cluster_1685_IERC20 {
+label = "IERC20"
+"1685_transfer" [label="transfer"]
+"1685_totalSupply" [label="totalSupply"]
+"1685_balanceOf" [label="balanceOf"]
+"1685_approve" [label="approve"]
+"1685_transferFrom" [label="transferFrom"]
+"1685_allowance" [label="allowance"]
+}subgraph cluster_10134_SignedMath {
+label = "SignedMath"
+"10134_abs" [label="abs"]
+"10134_max" [label="max"]
+"10134_min" [label="min"]
+"10134_average" [label="average"]
+"10134_ternary" [label="ternary"]
+"10134_max" -> "10134_ternary"
+"10134_min" -> "10134_ternary"
+}subgraph cluster_3735_Pausable {
+label = "Pausable"
+"3735__requirePaused" [label="_requirePaused"]
+"3735__unpause" [label="_unpause"]
+"3735_paused" [label="paused"]
+"3735__requireNotPaused" [label="_requireNotPaused"]
+"3735__pause" [label="_pause"]
+"3735__requirePaused" -> "3735_paused"
+"3735__unpause" -> "3735__msgSender"
+"3735__pause" -> "3735__msgSender"
+"3735__requireNotPaused" -> "3735_paused"
+"3735__pause" -> "3735_whenNotPaused"
+"3735__unpause" -> "3735_whenPaused"
+}subgraph cluster_3356_Bytes {
+label = "Bytes"
+"3356_slice" [label="slice"]
+"3356_toNibbles" [label="toNibbles"]
+"3356_equal" [label="equal"]
+"3356_reverseBytes4" [label="reverseBytes4"]
+"3356_reverseBytes32" [label="reverseBytes32"]
+"3356_splice" [label="splice"]
+"3356_clz" [label="clz"]
+"3356_reverseBytes8" [label="reverseBytes8"]
+"3356_indexOf" [label="indexOf"]
+"3356_reverseBytes16" [label="reverseBytes16"]
+"3356__unsafeReadBytesOffset" [label="_unsafeReadBytesOffset"]
+"3356_reverseBytes2" [label="reverseBytes2"]
+"3356_replace" [label="replace"]
+"3356_concat" [label="concat"]
+"3356_lastIndexOf" [label="lastIndexOf"]
+"3356_splice" -> "3356_splice"
+"3356_lastIndexOf" -> "3356__unsafeReadBytesOffset"
+"3356_indexOf" -> "3356_indexOf"
+"3356_lastIndexOf" -> "3356_lastIndexOf"
+"3356_indexOf" -> "3356__unsafeReadBytesOffset"
+"3356_clz" -> "3356__unsafeReadBytesOffset"
+"3356_replace" -> "3356_replace"
+"3356_slice" -> "3356_slice"
+}subgraph cluster_6556_MessageHashUtils {
+label = "MessageHashUtils"
+"6556_toTypedDataHash" [label="toTypedDataHash"]
+"6556_toDomainTypeHash" [label="toDomainTypeHash"]
+"6556_toEthSignedMessageHash" [label="toEthSignedMessageHash"]
+"6556_toDataWithIntendedValidatorHash" [label="toDataWithIntendedValidatorHash"]
+"6556_toDomainSeparator" [label="toDomainSeparator"]
+"6556_toDomainSeparator" -> "6556_toDomainSeparator"
+"6556_toDomainSeparator" -> "6556_toDomainTypeHash"
+}subgraph cluster_2079_IERC20Permit {
+label = "IERC20Permit"
+"2079_DOMAIN_SEPARATOR" [label="DOMAIN_SEPARATOR"]
+"2079_permit" [label="permit"]
+"2079_nonces" [label="nonces"]
+}subgraph cluster_8225_Math {
+label = "Math"
+"8225_ceilDiv" [label="ceilDiv"]
+"8225_mul512" [label="mul512"]
+"8225_tryDiv" [label="tryDiv"]
+"8225_mulShr" [label="mulShr"]
+"8225_tryAdd" [label="tryAdd"]
+"8225_invModPrime" [label="invModPrime"]
+"8225_trySub" [label="trySub"]
+"8225_saturatingAdd" [label="saturatingAdd"]
+"8225_sqrt" [label="sqrt"]
+"8225_modExp" [label="modExp"]
+"8225__zeroBytes" [label="_zeroBytes"]
+"8225_unsignedRoundsUp" [label="unsignedRoundsUp"]
+"8225_min" [label="min"]
+"8225_mulDiv" [label="mulDiv"]
+"8225_add512" [label="add512"]
+"8225_tryMod" [label="tryMod"]
+"8225_saturatingMul" [label="saturatingMul"]
+"8225_clz" [label="clz"]
+"8225_invMod" [label="invMod"]
+"8225_tryMul" [label="tryMul"]
+"8225_max" [label="max"]
+"8225_saturatingSub" [label="saturatingSub"]
+"8225_average" [label="average"]
+"8225_tryModExp" [label="tryModExp"]
+"8225_ternary" [label="ternary"]
+"8225_log256" [label="log256"]
+"8225_log2" [label="log2"]
+"8225_log10" [label="log10"]
+"8225_log10" -> "8225_unsignedRoundsUp"
+"8225__zeroBytes" -> "8225_saturatingSub"
+"8225_mulDiv" -> "8225_mulDiv"
+"8225_mulShr" -> "8225_unsignedRoundsUp"
+"8225_log10" -> "8225_log10"
+"8225_mulDiv" -> "8225_unsignedRoundsUp"
+"8225_mulDiv" -> "8225_mul512"
+"8225_saturatingMul" -> "8225_ternary"
+"8225_saturatingAdd" -> "8225_ternary"
+"8225_min" -> "8225_ternary"
+"8225_mulShr" -> "8225_mulShr"
+"8225_log256" -> "8225_log256"
+"8225_clz" -> "8225_log2"
+"8225_invModPrime" -> "8225_modExp"
+"8225_invMod" -> "8225_ternary"
+"8225_max" -> "8225_ternary"
+"8225_sqrt" -> "8225_unsignedRoundsUp"
+"8225_log256" -> "8225_unsignedRoundsUp"
+"8225_saturatingMul" -> "8225_tryMul"
+"8225_sqrt" -> "8225_sqrt"
+"8225_saturatingAdd" -> "8225_tryAdd"
+"8225_clz" -> "8225_ternary"
+"8225_modExp" -> "8225_tryModExp"
+"8225_tryModExp" -> "8225__zeroBytes"
+"8225_mulDiv" -> "8225_ternary"
+"8225_saturatingSub" -> "8225_trySub"
+"8225_log2" -> "8225_log2"
+"8225_mulShr" -> "8225_mul512"
+"8225_log2" -> "8225_unsignedRoundsUp"
+}subgraph cluster_929_IERC5267 {
+label = "IERC5267"
+"929_eip712Domain" [label="eip712Domain"]
+}subgraph cluster_6568_IERC165 {
+label = "IERC165"
+"6568_supportsInterface" [label="supportsInterface"]
+}subgraph cluster_810_Votes {
+label = "Votes"
+"810__transferVotingUnits" [label="_transferVotingUnits"]
+"810_delegate" [label="delegate"]
+"810__getTotalSupply" [label="_getTotalSupply"]
+"810_getVotes" [label="getVotes"]
+"810__validateTimepoint" [label="_validateTimepoint"]
+"810_getPastVotes" [label="getPastVotes"]
+"810_delegates" [label="delegates"]
+"810__getVotingUnits" [label="_getVotingUnits"]
+"810_clock" [label="clock"]
+"810_getPastTotalSupply" [label="getPastTotalSupply"]
+"810__add" [label="_add"]
+"810_delegateBySig" [label="delegateBySig"]
+"810__checkpoints" [label="_checkpoints"]
+"810__numCheckpoints" [label="_numCheckpoints"]
+"810_CLOCK_MODE" [label="CLOCK_MODE"]
+"810__delegate" [label="_delegate"]
+"810__moveDelegateVotes" [label="_moveDelegateVotes"]
+"810__subtract" [label="_subtract"]
+"810__push" [label="_push"]
+"810_getPastVotes" -> "810__validateTimepoint"
+"810__transferVotingUnits" -> "810_delegates"
+"810__transferVotingUnits" -> "810__moveDelegateVotes"
+"810_delegate" -> "810__delegate"
+"810_delegateBySig" -> "810__hashTypedDataV4"
+"810__moveDelegateVotes" -> "810__push"
+"810_delegateBySig" -> "810__delegate"
+"810__delegate" -> "810__getVotingUnits"
+"810__delegate" -> "810_delegates"
+"810__transferVotingUnits" -> "810__push"
+"810__validateTimepoint" -> "810_clock"
+"810__delegate" -> "810__moveDelegateVotes"
+"810_delegateBySig" -> "810__useCheckedNonce"
+"810__push" -> "810_clock"
+"810_delegate" -> "810__msgSender"
+"810_getPastTotalSupply" -> "810__validateTimepoint"
+}subgraph cluster_3627_Panic {
+label = "Panic"
+"3627_panic" [label="panic"]
+}subgraph cluster_45_AggregatorV3Interface {
+label = "AggregatorV3Interface"
+"45_decimals" [label="decimals"]
+"45_version" [label="version"]
+"45_description" [label="description"]
+"45_latestRoundData" [label="latestRoundData"]
+"45_getRoundData" [label="getRoundData"]
+}subgraph cluster_14510_JesordToken {
+label = "JesordToken"
+"14510_pause" [label="pause"]
+"14510_pendingStakingRewards" [label="pendingStakingRewards"]
+"14510_stake" [label="stake"]
+"14510__getTierLockup" [label="_getTierLockup"]
+"14510_usdToJsd" [label="usdToJsd"]
+"14510_getRealEstateIndex" [label="getRealEstateIndex"]
+"14510_getEthUsdPrice" [label="getEthUsdPrice"]
+"14510_nonces" [label="nonces"]
+"14510_setTreasury" [label="setTreasury"]
+"14510__update" [label="_update"]
+"14510_claimVestedTokens" [label="claimVestedTokens"]
+"14510_unpause" [label="unpause"]
+"14510__getTierRewardRate" [label="_getTierRewardRate"]
+"14510_setFeeDiscount" [label="setFeeDiscount"]
+"14510_syncTreasury" [label="syncTreasury"]
+"14510_voluntaryBurn" [label="voluntaryBurn"]
+"14510_getStakeInfo" [label="getStakeInfo"]
+"14510_claimStakingRewards" [label="claimStakingRewards"]
+"14510_createProposal" [label="createProposal"]
+"14510_castVote" [label="castVote"]
+"14510_getInflationRate" [label="getInflationRate"]
+"14510_unstake" [label="unstake"]
+"14510_setTransactionFeeRate" [label="setTransactionFeeRate"]
+"14510_setStakingRewards" [label="setStakingRewards"]
+"14510_jsdToUsd" [label="jsdToUsd"]
+"14510_executeQuarterlyBurn" [label="executeQuarterlyBurn"]
+"14510__determineTier" [label="_determineTier"]
+"14510_claimableVested" [label="claimableVested"]
+"14510__safeGetInflationRate" [label="_safeGetInflationRate"]
+"14510_setRealEstateRegistry" [label="setRealEstateRegistry"]
+"14510_constructor" [label="constructor"]
+"14510_mint" [label="mint"]
+"14510__claimStakingRewards" [label="_claimStakingRewards"]
+"14510_executeProposal" [label="executeProposal"]
+"14510_getCirculatingSupply" [label="getCirculatingSupply"]
+"14510_stake" -> "14510__claimStakingRewards"
+"14510_unstake" -> "14510__claimStakingRewards"
+"14510_constructor" -> "14510_constructor"
+"14510_stake" -> "14510_balanceOf"
+"14510_mint" -> "14510_onlyOwner"
+"14510_claimStakingRewards" -> "14510__claimStakingRewards"
+"14510_setFeeDiscount" -> "14510_onlyOwner"
+"14510_stake" -> "14510__safeGetInflationRate"
+"14510__claimStakingRewards" -> "14510_totalSupply"
+"14510_unpause" -> "14510__unpause"
+"14510_executeQuarterlyBurn" -> "14510_totalSupply"
+"14510_setRealEstateRegistry" -> "14510_onlyOwner"
+"14510_createProposal" -> "14510_balanceOf"
+"14510_executeQuarterlyBurn" -> "14510_balanceOf"
+"14510_claimStakingRewards" -> "14510_nonReentrant"
+"14510_voluntaryBurn" -> "14510_balanceOf"
+"14510_getCirculatingSupply" -> "14510_totalSupply"
+"14510_stake" -> "14510__getTierLockup"
+"14510_nonces" -> "14510_nonces"
+"14510_castVote" -> "14510_balanceOf"
+"14510_usdToJsd" -> "14510_getRealEstateIndex"
+"14510_stake" -> "14510__getTierRewardRate"
+"14510_jsdToUsd" -> "14510_getRealEstateIndex"
+"14510_stake" -> "14510__transfer"
+"14510_unstake" -> "14510_nonReentrant"
+"14510_pause" -> "14510_onlyOwner"
+"14510_claimVestedTokens" -> "14510__transfer"
+"14510_voluntaryBurn" -> "14510__burn"
+"14510_executeQuarterlyBurn" -> "14510__burn"
+"14510_executeProposal" -> "14510_onlyOwner"
+"14510_setTransactionFeeRate" -> "14510_onlyOwner"
+"14510__update" -> "14510__update"
+"14510_unstake" -> "14510__transfer"
+"14510_executeQuarterlyBurn" -> "14510_onlyOwner"
+"14510_pause" -> "14510__pause"
+"14510_setTreasury" -> "14510_onlyOwner"
+"14510__claimStakingRewards" -> "14510__mint"
+"14510_constructor" -> "14510__mint"
+"14510_stake" -> "14510__determineTier"
+"14510_setStakingRewards" -> "14510_onlyOwner"
+"14510_claimVestedTokens" -> "14510_nonReentrant"
+"14510_unpause" -> "14510_onlyOwner"
+"14510_stake" -> "14510_nonReentrant"
+"14510_stake" -> "14510_whenNotPaused"
+"14510_mint" -> "14510_totalSupply"
+"14510_mint" -> "14510__mint"
+}subgraph cluster_3507_ERC6372Utils {
+label = "ERC6372Utils"
+"3507_timestampClockMode" [label="timestampClockMode"]
+"3507_blockNumberClockMode" [label="blockNumberClockMode"]
+"3507_timestampClockMode" -> "3507_timestampClockMode"
+"3507_blockNumberClockMode" -> "3507_blockNumberClockMode"
+}subgraph cluster_2555_SafeERC20 {
+label = "SafeERC20"
+"2555_tryGetDecimals" [label="tryGetDecimals"]
+"2555_safeTransfer" [label="safeTransfer"]
+"2555_trySafeTransfer" [label="trySafeTransfer"]
+"2555_trySafeTransferFrom" [label="trySafeTransferFrom"]
+"2555__safeApprove" [label="_safeApprove"]
+"2555_safeTransferFrom" [label="safeTransferFrom"]
+"2555_forceApprove" [label="forceApprove"]
+"2555__safeTransfer" [label="_safeTransfer"]
+"2555_safeDecreaseAllowance" [label="safeDecreaseAllowance"]
+"2555_transferFromAndCallRelaxed" [label="transferFromAndCallRelaxed"]
+"2555_transferAndCallRelaxed" [label="transferAndCallRelaxed"]
+"2555__safeTransferFrom" [label="_safeTransferFrom"]
+"2555_approveAndCallRelaxed" [label="approveAndCallRelaxed"]
+"2555_safeIncreaseAllowance" [label="safeIncreaseAllowance"]
+"2555_safeTransfer" -> "2555__safeTransfer"
+"2555_trySafeTransferFrom" -> "2555__safeTransferFrom"
+"2555_safeTransferFrom" -> "2555__safeTransferFrom"
+"2555_trySafeTransfer" -> "2555__safeTransfer"
+"2555_approveAndCallRelaxed" -> "2555_forceApprove"
+"2555_forceApprove" -> "2555__safeApprove"
+"2555_safeIncreaseAllowance" -> "2555_forceApprove"
+"2555_safeDecreaseAllowance" -> "2555_forceApprove"
+"2555_transferAndCallRelaxed" -> "2555_safeTransfer"
+"2555_transferFromAndCallRelaxed" -> "2555_safeTransferFrom"
+}subgraph cluster_3386_Context {
+label = "Context"
+"3386__msgSender" [label="_msgSender"]
+"3386__msgData" [label="_msgData"]
+"3386__contextSuffixLength" [label="_contextSuffixLength"]
+}subgraph cluster_955_IERC6372 {
+label = "IERC6372"
+"955_clock" [label="clock"]
+"955_CLOCK_MODE" [label="CLOCK_MODE"]
+}subgraph cluster_15935_RealEstateRegistry {
+label = "RealEstateRegistry"
+"15935_listProperty" [label="listProperty"]
+"15935_verifyKyc" [label="verifyKyc"]
+"15935_getProperty" [label="getProperty"]
+"15935_delistProperty" [label="delistProperty"]
+"15935_authorizeAgent" [label="authorizeAgent"]
+"15935_raiseDispute" [label="raiseDispute"]
+"15935_setCountryPriceIndex" [label="setCountryPriceIndex"]
+"15935_pause" [label="pause"]
+"15935_verifyProperty" [label="verifyProperty"]
+"15935_getAgent" [label="getAgent"]
+"15935_deactivateAgent" [label="deactivateAgent"]
+"15935_totalProperties" [label="totalProperties"]
+"15935_getPropertyHistory" [label="getPropertyHistory"]
+"15935_updatePropertyValuation" [label="updatePropertyValuation"]
+"15935_addPropertyDocument" [label="addPropertyDocument"]
+"15935_purchaseProperty" [label="purchaseProperty"]
+"15935_setTransactionFeeRate" [label="setTransactionFeeRate"]
+"15935_unpause" [label="unpause"]
+"15935_constructor" [label="constructor"]
+"15935_resolveDispute" [label="resolveDispute"]
+"15935_setTreasury" [label="setTreasury"]
+"15935_getOwnerProperties" [label="getOwnerProperties"]
+"15935_getPropertyDocuments" [label="getPropertyDocuments"]
+"15935_getKycInfo" [label="getKycInfo"]
+"15935_revokeKyc" [label="revokeKyc"]
+"15935_revokeKyc" -> "15935_onlyOwner"
+"15935_setTreasury" -> "15935_onlyOwner"
+"15935_setCountryPriceIndex" -> "15935_onlyOwner"
+"15935_purchaseProperty" -> "15935_whenNotPaused"
+"15935_pause" -> "15935_onlyOwner"
+"15935_unpause" -> "15935__unpause"
+"15935_constructor" -> "15935_constructor"
+"15935_authorizeAgent" -> "15935_onlyOwner"
+"15935_addPropertyDocument" -> "15935_owner"
+"15935_deactivateAgent" -> "15935_onlyOwner"
+"15935_setTransactionFeeRate" -> "15935_onlyOwner"
+"15935_unpause" -> "15935_onlyOwner"
+"15935_purchaseProperty" -> "15935_nonReentrant"
+"15935_pause" -> "15935__pause"
+"15935_listProperty" -> "15935_whenNotPaused"
+"15935_verifyKyc" -> "15935_onlyOwner"
+"15935_resolveDispute" -> "15935_onlyOwner"
+}subgraph cluster_193_Ownable {
+label = "Ownable"
+"193_renounceOwnership" [label="renounceOwnership"]
+"193_transferOwnership" [label="transferOwnership"]
+"193_constructor" [label="constructor"]
+"193__checkOwner" [label="_checkOwner"]
+"193_owner" [label="owner"]
+"193__transferOwnership" [label="_transferOwnership"]
+"193_constructor" -> "193__transferOwnership"
+"193_transferOwnership" -> "193__transferOwnership"
+"193__checkOwner" -> "193_owner"
+"193_renounceOwnership" -> "193__transferOwnership"
+"193_transferOwnership" -> "193_onlyOwner"
+"193__checkOwner" -> "193__msgSender"
+"193_renounceOwnership" -> "193_onlyOwner"
+}subgraph cluster_1731_ERC20Burnable {
+label = "ERC20Burnable"
+"1731_burn" [label="burn"]
+"1731_burnFrom" [label="burnFrom"]
+"1731_burn" -> "1731__burn"
+"1731_burnFrom" -> "1731__spendAllowance"
+"1731_burnFrom" -> "1731__msgSender"
+"1731_burn" -> "1731__msgSender"
+"1731_burnFrom" -> "1731__burn"
+}subgraph cluster_5699_Strings {
+label = "Strings"
+"5699_parseInt" [label="parseInt"]
+"5699__tryParseHexUintUncheckedBounds" [label="_tryParseHexUintUncheckedBounds"]
+"5699__unsafeWriteBytesOffset" [label="_unsafeWriteBytesOffset"]
+"5699_escapeJSON" [label="escapeJSON"]
+"5699_toChecksumHexString" [label="toChecksumHexString"]
+"5699__tryParseUintUncheckedBounds" [label="_tryParseUintUncheckedBounds"]
+"5699__unsafeReadBytesOffset" [label="_unsafeReadBytesOffset"]
+"5699_parseUint" [label="parseUint"]
+"5699_toHexString" [label="toHexString"]
+"5699_parseAddress" [label="parseAddress"]
+"5699_tryParseAddress" [label="tryParseAddress"]
+"5699_parseHexUint" [label="parseHexUint"]
+"5699_equal" [label="equal"]
+"5699_toString" [label="toString"]
+"5699_tryParseInt" [label="tryParseInt"]
+"5699_tryParseUint" [label="tryParseUint"]
+"5699__tryParseIntUncheckedBounds" [label="_tryParseIntUncheckedBounds"]
+"5699_toStringSigned" [label="toStringSigned"]
+"5699__tryParseChr" [label="_tryParseChr"]
+"5699_tryParseHexUint" [label="tryParseHexUint"]
+"5699_escapeJSON" -> "5699__unsafeWriteBytesOffset"
+"5699__tryParseUintUncheckedBounds" -> "5699__tryParseChr"
+"5699__tryParseUintUncheckedBounds" -> "5699__unsafeReadBytesOffset"
+"5699_parseAddress" -> "5699_parseAddress"
+"5699_tryParseAddress" -> "5699__unsafeReadBytesOffset"
+"5699_toHexString" -> "5699_toHexString"
+"5699__tryParseIntUncheckedBounds" -> "5699__unsafeReadBytesOffset"
+"5699_parseHexUint" -> "5699_tryParseHexUint"
+"5699_tryParseHexUint" -> "5699__tryParseHexUintUncheckedBounds"
+"5699_parseUint" -> "5699_tryParseUint"
+"5699_parseUint" -> "5699_parseUint"
+"5699_parseInt" -> "5699_tryParseInt"
+"5699__tryParseHexUintUncheckedBounds" -> "5699__tryParseChr"
+"5699_toChecksumHexString" -> "5699_toHexString"
+"5699_tryParseInt" -> "5699__tryParseIntUncheckedBounds"
+"5699__tryParseIntUncheckedBounds" -> "5699_tryParseUint"
+"5699_tryParseAddress" -> "5699_tryParseAddress"
+"5699_tryParseUint" -> "5699__tryParseUintUncheckedBounds"
+"5699_parseAddress" -> "5699_tryParseAddress"
+"5699__tryParseHexUintUncheckedBounds" -> "5699__unsafeReadBytesOffset"
+"5699_parseHexUint" -> "5699_parseHexUint"
+"5699_escapeJSON" -> "5699__unsafeReadBytesOffset"
+"5699_tryParseAddress" -> "5699__tryParseHexUintUncheckedBounds"
+"5699_parseInt" -> "5699_parseInt"
+"5699_toStringSigned" -> "5699_toString"
+}subgraph cluster_1607_ERC20 {
+label = "ERC20"
+"1607_constructor" [label="constructor"]
+"1607__approve" [label="_approve"]
+"1607_totalSupply" [label="totalSupply"]
+"1607_allowance" [label="allowance"]
+"1607_approve" [label="approve"]
+"1607_symbol" [label="symbol"]
+"1607__update" [label="_update"]
+"1607__transfer" [label="_transfer"]
+"1607__burn" [label="_burn"]
+"1607__spendAllowance" [label="_spendAllowance"]
+"1607_decimals" [label="decimals"]
+"1607_transferFrom" [label="transferFrom"]
+"1607_transfer" [label="transfer"]
+"1607_balanceOf" [label="balanceOf"]
+"1607_name" [label="name"]
+"1607__mint" [label="_mint"]
+"1607_transferFrom" -> "1607__msgSender"
+"1607_transfer" -> "1607__transfer"
+"1607__spendAllowance" -> "1607__approve"
+"1607__transfer" -> "1607__update"
+"1607_transferFrom" -> "1607__spendAllowance"
+"1607_transferFrom" -> "1607__transfer"
+"1607_transfer" -> "1607__msgSender"
+"1607_approve" -> "1607__approve"
+"1607_approve" -> "1607__msgSender"
+"1607__spendAllowance" -> "1607_allowance"
+"1607__approve" -> "1607__approve"
+"1607__mint" -> "1607__update"
+"1607__burn" -> "1607__update"
+}subgraph cluster_12239_Checkpoints {
+label = "Checkpoints"
+"12239_lowerLookup" [label="lowerLookup"]
+"12239__insert" [label="_insert"]
+"12239_upperLookup" [label="upperLookup"]
+"12239_latestCheckpoint" [label="latestCheckpoint"]
+"12239__upperBinaryLookup" [label="_upperBinaryLookup"]
+"12239__unsafeAccess" [label="_unsafeAccess"]
+"12239_length" [label="length"]
+"12239_push" [label="push"]
+"12239_at" [label="at"]
+"12239__lowerBinaryLookup" [label="_lowerBinaryLookup"]
+"12239_upperLookupRecent" [label="upperLookupRecent"]
+"12239_latest" [label="latest"]
+"12239__insert" -> "12239__unsafeAccess"
+"12239_latest" -> "12239__unsafeAccess"
+"12239_push" -> "12239__insert"
+"12239_upperLookupRecent" -> "12239__upperBinaryLookup"
+"12239_upperLookupRecent" -> "12239__unsafeAccess"
+"12239_lowerLookup" -> "12239__unsafeAccess"
+"12239_upperLookup" -> "12239__upperBinaryLookup"
+"12239_upperLookup" -> "12239__unsafeAccess"
+"12239_latestCheckpoint" -> "12239__unsafeAccess"
+"12239_lowerLookup" -> "12239__lowerBinaryLookup"
+"12239__lowerBinaryLookup" -> "12239__unsafeAccess"
+"12239__upperBinaryLookup" -> "12239__unsafeAccess"
+}subgraph cluster_1885_ERC20Permit {
+label = "ERC20Permit"
+"1885_permit" [label="permit"]
+"1885_DOMAIN_SEPARATOR" [label="DOMAIN_SEPARATOR"]
+"1885_nonces" [label="nonces"]
+"1885_constructor" [label="constructor"]
+"1885_permit" -> "1885__hashTypedDataV4"
+"1885_permit" -> "1885__approve"
+"1885_DOMAIN_SEPARATOR" -> "1885__domainSeparatorV4"
+"1885_constructor" -> "1885_constructor"
+"1885_nonces" -> "1885_nonces"
+"1885_permit" -> "1885__useNonce"
+}subgraph cluster_4189_StorageSlot {
+label = "StorageSlot"
+"4189_getInt256Slot" [label="getInt256Slot"]
+"4189_getAddressSlot" [label="getAddressSlot"]
+"4189_getBytesSlot" [label="getBytesSlot"]
+"4189_getUint256Slot" [label="getUint256Slot"]
+"4189_getBooleanSlot" [label="getBooleanSlot"]
+"4189_getStringSlot" [label="getStringSlot"]
+"4189_getBytes32Slot" [label="getBytes32Slot"]
+}subgraph cluster_2017_ERC20Votes {
+label = "ERC20Votes"
+"2017__update" [label="_update"]
+"2017__maxSupply" [label="_maxSupply"]
+"2017_checkpoints" [label="checkpoints"]
+"2017_numCheckpoints" [label="numCheckpoints"]
+"2017__getVotingUnits" [label="_getVotingUnits"]
+"2017__getVotingUnits" -> "2017_balanceOf"
+"2017__update" -> "2017_totalSupply"
+"2017__update" -> "2017__maxSupply"
+"2017_numCheckpoints" -> "2017__numCheckpoints"
+"2017_checkpoints" -> "2017__checkpoints"
+"2017__update" -> "2017__update"
+"2017__update" -> "2017__transferVotingUnits"
+}subgraph cluster_4065_ShortStrings {
+label = "ShortStrings"
+"4065_toShortString" [label="toShortString"]
+"4065_byteLengthWithFallback" [label="byteLengthWithFallback"]
+"4065_toString" [label="toString"]
+"4065_toShortStringWithFallback" [label="toShortStringWithFallback"]
+"4065_toStringWithFallback" [label="toStringWithFallback"]
+"4065_byteLength" [label="byteLength"]
+"4065_toShortStringWithFallback" -> "4065_toShortString"
+"4065_toStringWithFallback" -> "4065_toString"
+"4065_toString" -> "4065_byteLength"
+"4065_byteLengthWithFallback" -> "4065_byteLength"
+}subgraph cluster_12513_Time {
+label = "Time"
+"12513_toDelay" [label="toDelay"]
+"12513_withUpdate" [label="withUpdate"]
+"12513_getFull" [label="getFull"]
+"12513_get" [label="get"]
+"12513_blockNumber" [label="blockNumber"]
+"12513__getFullAt" [label="_getFullAt"]
+"12513_unpack" [label="unpack"]
+"12513_pack" [label="pack"]
+"12513_timestamp" [label="timestamp"]
+"12513_withUpdate" -> "12513_pack"
+"12513_withUpdate" -> "12513_timestamp"
+"12513_getFull" -> "12513__getFullAt"
+"12513_getFull" -> "12513_timestamp"
+}subgraph cluster_15980_IJesordToken {
+label = "IJesordToken"
+"15980_syncTreasury" [label="syncTreasury"]
+"15980_jsdToUsd" [label="jsdToUsd"]
+"15980_usdToJsd" [label="usdToJsd"]
+"15980_transferFrom" [label="transferFrom"]
+"15980_getRealEstateIndex" [label="getRealEstateIndex"]
+"15980_balanceOf" [label="balanceOf"]
+}subgraph cluster_6385_EIP712 {
+label = "EIP712"
+"6385_constructor" [label="constructor"]
+"6385_eip712Domain" [label="eip712Domain"]
+"6385__hashTypedDataV4" [label="_hashTypedDataV4"]
+"6385__domainSeparatorV4" [label="_domainSeparatorV4"]
+"6385__EIP712Name" [label="_EIP712Name"]
+"6385__EIP712Version" [label="_EIP712Version"]
+"6385__buildDomainSeparator" [label="_buildDomainSeparator"]
+"6385_constructor" -> "6385__buildDomainSeparator"
+"6385__domainSeparatorV4" -> "6385__buildDomainSeparator"
+"6385__hashTypedDataV4" -> "6385__domainSeparatorV4"
+"6385_eip712Domain" -> "6385__EIP712Name"
+"6385_eip712Domain" -> "6385__EIP712Version"
+}subgraph cluster_3575_Nonces {
+label = "Nonces"
+"3575_nonces" [label="nonces"]
+"3575__useCheckedNonce" [label="_useCheckedNonce"]
+"3575__useNonce" [label="_useNonce"]
+"3575__useCheckedNonce" -> "3575__useNonce"
+}subgraph cluster_2043_IERC20Metadata {
+label = "IERC20Metadata"
+"2043_name" [label="name"]
+"2043_decimals" [label="decimals"]
+"2043_symbol" [label="symbol"]
+}subgraph cluster_892_IERC1363 {
+label = "IERC1363"
+"892_transferAndCall" [label="transferAndCall"]
+"892_transferFromAndCall" [label="transferFromAndCall"]
+"892_approveAndCall" [label="approveAndCall"]
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"revert ERC20InvalidReceiver(address)" 
+"revert ReentrancyGuardReentrantCall()" 
+"abi.encode()" 
+"revert ERC2612InvalidSigner(address,address)" 
+"revert ERC6372InconsistentClock()" 
+"revert ERC20InsufficientBalance(address,uint256,uint256)" 
+"revert StringsInvalidChar()" 
+"revert ERC2612ExpiredSignature(uint256)" 
+"revert SafeCastOverflowedUintDowncast(uint8,uint256)" 
+"abi.encodePacked()" 
+"returndatacopy(uint256,uint256,uint256)" 
+"revert ECDSAInvalidSignatureLength(uint256)" 
+"staticcall(uint256,uint256,uint256,uint256,uint256,uint256)" 
+"revert OwnableInvalidOwner(address)" 
+"byte(uint256,uint256)" 
+"revert StringTooLong(string)" 
+"revert SafeERC20FailedOperation(address)" 
+"mcopy(uint256,uint256,uint256)" 
+"revert ERC5267ExtensionsNotSupported()" 
+"revert ERC20InvalidSender(address)" 
+"revert SafeCastOverflowedIntToUint(int256)" 
+"revert EnforcedPause()" 
+"call(uint256,uint256,uint256,uint256,uint256,uint256,uint256)" 
+"code(address)" 
+"revert ERC20InvalidApprover(address)" 
+"revert ExpectedPause()" 
+"require(bool,string)" 
+"revert InvalidShortString()" 
+"string.concat()" 
+"revert StringsInvalidAddressFormat()" 
+"revert OwnableUnauthorizedAccount(address)" 
+"revert ERC20InvalidSpender(address)" 
+"revert StringsInsufficientHexLength(uint256,uint256)" 
+"mload(uint256)" 
+"mstore(uint256,uint256)" 
+"revert ERC20InsufficientAllowance(address,uint256,uint256)" 
+"returndatasize()" 
+"revert SafeCastOverflowedIntDowncast(uint8,int256)" 
+"gas()" 
+"ecrecover(bytes32,uint8,bytes32,bytes32)" 
+"revert ECDSAInvalidSignature()" 
+"revert CheckpointUnorderedInsertion()" 
+"revert ECDSAInvalidSignatureS(bytes32)" 
+"revert ERC20ExceededSafeSupply(uint256,uint256)" 
+"bytes.concat()" 
+"mulmod(uint256,uint256,uint256)" 
+"keccak256(uint256,uint256)" 
+"revert(uint256,uint256)" 
+"revert ERC5805FutureLookup(uint256,uint48)" 
+"revert InvalidAccountNonce(address,uint256)" 
+"mstore8(uint256,uint256)" 
+"calldataload(uint256)" 
+"revert SafeERC20FailedDecreaseAllowance(address,uint256,uint256)" 
+"keccak256(bytes)" 
+"revert VotesExpiredSignature(uint256)" 
+"revert SafeCastOverflowedUintToInt(uint256)" 
+"3735__requirePaused" -> "revert ExpectedPause()"
+"5699_parseUint" -> "revert StringsInvalidChar()"
+"9990_toUint88" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt72" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt64" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt48" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt152" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"2555_tryGetDecimals" -> "staticcall(uint256,uint256,uint256,uint256,uint256,uint256)"
+"14510_setRealEstateRegistry" -> "require(bool,string)"
+"2555__safeTransferFrom" -> "mload(uint256)"
+"8225_mulShr" -> "mulmod(uint256,uint256,uint256)"
+"6158__throwError" -> "revert ECDSAInvalidSignatureS(bytes32)"
+"193_transferOwnership" -> "revert OwnableInvalidOwner(address)"
+"9990_toInt144" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"8225_tryModExp" -> "mstore(uint256,uint256)"
+"9990_toInt104" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"810_delegateBySig" -> "revert VotesExpiredSignature(uint256)"
+"9990_toInt240" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"1607__approve" -> "revert ERC20InvalidSpender(address)"
+"6158_tryRecover" -> "mload(uint256)"
+"6556_toDataWithIntendedValidatorHash" -> "abi.encodePacked()"
+"2555__safeTransferFrom" -> "revert(uint256,uint256)"
+"14510_getEthUsdPrice" -> "require(bool,string)"
+"6158__throwError" -> "revert ECDSAInvalidSignature()"
+"9990_toUint208" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"1607__transfer" -> "revert ERC20InvalidSender(address)"
+"193__checkOwner" -> "revert OwnableUnauthorizedAccount(address)"
+"2555_forceApprove" -> "revert SafeERC20FailedOperation(address)"
+"8225_tryModExp" -> "abi.encodePacked()"
+"2555__safeTransfer" -> "mstore(uint256,uint256)"
+"6556_toDataWithIntendedValidatorHash" -> "mstore(uint256,uint256)"
+"6385__buildDomainSeparator" -> "keccak256(bytes)"
+"6158_parseCalldata" -> "byte(uint256,uint256)"
+"810_delegateBySig" -> "keccak256(bytes)"
+"193_constructor" -> "revert OwnableInvalidOwner(address)"
+"9990_toInt232" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt80" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint152" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"2555_tryGetDecimals" -> "gas()"
+"9990_toInt176" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt192" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"15935_resolveDispute" -> "require(bool,string)"
+"2555_safeDecreaseAllowance" -> "revert SafeERC20FailedDecreaseAllowance(address,uint256,uint256)"
+"9990_toInt136" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"8225_mul512" -> "mulmod(uint256,uint256,uint256)"
+"6556_toDomainSeparator" -> "mload(uint256)"
+"9990_toInt40" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"2555__safeApprove" -> "gas()"
+"6556_toDomainSeparator" -> "keccak256(bytes)"
+"9990_toInt224" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"14510_getInflationRate" -> "require(bool,string)"
+"6556_toEthSignedMessageHash" -> "bytes.concat()"
+"9990_toInt128" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"5699_escapeJSON" -> "mstore(uint256,uint256)"
+"2555__safeTransfer" -> "mload(uint256)"
+"5699__unsafeReadBytesOffset" -> "mload(uint256)"
+"5699_toString" -> "byte(uint256,uint256)"
+"2017__update" -> "revert ERC20ExceededSafeSupply(uint256,uint256)"
+"12239__unsafeAccess" -> "keccak256(uint256,uint256)"
+"6556_toDataWithIntendedValidatorHash" -> "keccak256(uint256,uint256)"
+"2555_transferAndCallRelaxed" -> "code(address)"
+"2555__safeTransfer" -> "returndatasize()"
+"15935_updatePropertyValuation" -> "require(bool,string)"
+"9990_toUint80" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"5699_toStringSigned" -> "string.concat()"
+"810__validateTimepoint" -> "revert ERC5805FutureLookup(uint256,uint48)"
+"6556_toTypedDataHash" -> "mstore(uint256,uint256)"
+"9990_toUint112" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"8225_log2" -> "byte(uint256,uint256)"
+"15935_constructor" -> "require(bool,string)"
+"2555__safeTransferFrom" -> "gas()"
+"14510_mint" -> "require(bool,string)"
+"5699_toHexString" -> "revert StringsInsufficientHexLength(uint256,uint256)"
+"9990_toInt8" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint128" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"2555_safeTransferFrom" -> "revert SafeERC20FailedOperation(address)"
+"14510_setFeeDiscount" -> "require(bool,string)"
+"9990_toUint104" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"6158_parse" -> "byte(uint256,uint256)"
+"9990_toUint256" -> "revert SafeCastOverflowedIntToUint(int256)"
+"15935_setTransactionFeeRate" -> "require(bool,string)"
+"9990_toInt256" -> "revert SafeCastOverflowedUintToInt(uint256)"
+"6556_toDomainSeparator" -> "mstore(uint256,uint256)"
+"15935_addPropertyDocument" -> "require(bool,string)"
+"2555_tryGetDecimals" -> "mload(uint256)"
+"2555__safeApprove" -> "mload(uint256)"
+"6158_tryRecover" -> "byte(uint256,uint256)"
+"9990_toUint160" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"5699_parseHexUint" -> "revert StringsInvalidChar()"
+"2555_safeTransfer" -> "revert SafeERC20FailedOperation(address)"
+"8225_tryModExp" -> "mload(uint256)"
+"3848__nonReentrantBeforeView" -> "revert ReentrancyGuardReentrantCall()"
+"9990_toInt208" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"810_delegateBySig" -> "abi.encode()"
+"5699_parseAddress" -> "revert StringsInvalidAddressFormat()"
+"8225_tryModExp" -> "staticcall(uint256,uint256,uint256,uint256,uint256,uint256)"
+"8225_mulDiv" -> "mulmod(uint256,uint256,uint256)"
+"3356_slice" -> "mcopy(uint256,uint256,uint256)"
+"3356_replace" -> "mcopy(uint256,uint256,uint256)"
+"14510_createProposal" -> "require(bool,string)"
+"5699_toChecksumHexString" -> "keccak256(uint256,uint256)"
+"9990_toUint16" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint200" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint40" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"1885_permit" -> "abi.encode()"
+"9990_toUint240" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint184" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint248" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"14510_claimVestedTokens" -> "require(bool,string)"
+"6158_tryRecoverCalldata" -> "byte(uint256,uint256)"
+"5699_toString" -> "mstore8(uint256,uint256)"
+"9990_toUint32" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"8225_tryModExp" -> "gas()"
+"2555__safeApprove" -> "returndatacopy(uint256,uint256,uint256)"
+"1607__approve" -> "revert ERC20InvalidApprover(address)"
+"9990_toUint176" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"6158_parse" -> "mload(uint256)"
+"2555_transferFromAndCallRelaxed" -> "revert SafeERC20FailedOperation(address)"
+"6556_toTypedDataHash" -> "mload(uint256)"
+"14510_executeProposal" -> "require(bool,string)"
+"1885_permit" -> "keccak256(bytes)"
+"9990_toUint144" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"14510_setTreasury" -> "require(bool,string)"
+"14510_castVote" -> "require(bool,string)"
+"9990_toUint192" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt56" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"2555_transferFromAndCallRelaxed" -> "code(address)"
+"14510_executeQuarterlyBurn" -> "require(bool,string)"
+"1607__update" -> "revert ERC20InsufficientBalance(address,uint256,uint256)"
+"14510_syncTreasury" -> "require(bool,string)"
+"14510_voluntaryBurn" -> "require(bool,string)"
+"9990_toInt184" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"1607__spendAllowance" -> "revert ERC20InsufficientAllowance(address,uint256,uint256)"
+"9990_toUint168" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"5699_parseInt" -> "revert StringsInvalidChar()"
+"9990_toUint8" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"3507_blockNumberClockMode" -> "revert ERC6372InconsistentClock()"
+"3356_toNibbles" -> "mload(uint256)"
+"9990_toUint56" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint224" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"3627_panic" -> "mstore(uint256,uint256)"
+"6158__throwError" -> "revert ECDSAInvalidSignatureLength(uint256)"
+"6556_toEthSignedMessageHash" -> "mstore(uint256,uint256)"
+"2555_transferAndCallRelaxed" -> "revert SafeERC20FailedOperation(address)"
+"2555__safeApprove" -> "call(uint256,uint256,uint256,uint256,uint256,uint256,uint256)"
+"3356_concat" -> "mload(uint256)"
+"15935_raiseDispute" -> "require(bool,string)"
+"5699_escapeJSON" -> "mload(uint256)"
+"14510_unstake" -> "require(bool,string)"
+"2555__safeTransferFrom" -> "mstore(uint256,uint256)"
+"3507_timestampClockMode" -> "revert ERC6372InconsistentClock()"
+"6556_toDomainTypeHash" -> "revert ERC5267ExtensionsNotSupported()"
+"15935_verifyProperty" -> "require(bool,string)"
+"3356_toNibbles" -> "mstore(uint256,uint256)"
+"6556_toTypedDataHash" -> "keccak256(uint256,uint256)"
+"12239__unsafeAccess" -> "mstore(uint256,uint256)"
+"9990_toInt160" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"1607__transfer" -> "revert ERC20InvalidReceiver(address)"
+"6556_toDomainTypeHash" -> "mstore8(uint256,uint256)"
+"3356_splice" -> "mstore(uint256,uint256)"
+"15935_listProperty" -> "require(bool,string)"
+"3356_splice" -> "mcopy(uint256,uint256,uint256)"
+"8225__zeroBytes" -> "mload(uint256)"
+"2555__safeTransferFrom" -> "call(uint256,uint256,uint256,uint256,uint256,uint256,uint256)"
+"3356_concat" -> "mcopy(uint256,uint256,uint256)"
+"6158_parseCalldata" -> "calldataload(uint256)"
+"9990_toInt200" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"6556_toDomainSeparator" -> "keccak256(uint256,uint256)"
+"6158_tryRecover" -> "ecrecover(bytes32,uint8,bytes32,bytes32)"
+"9990_toUint48" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"3356_equal" -> "keccak256(bytes)"
+"6556_toEthSignedMessageHash" -> "keccak256(bytes)"
+"9990_toUint72" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"2555__safeApprove" -> "mstore(uint256,uint256)"
+"6556_toEthSignedMessageHash" -> "keccak256(uint256,uint256)"
+"2555_approveAndCallRelaxed" -> "code(address)"
+"15935_deactivateAgent" -> "require(bool,string)"
+"9990_toUint24" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"6556_toDomainTypeHash" -> "mload(uint256)"
+"1885_permit" -> "revert ERC2612ExpiredSignature(uint256)"
+"3627_panic" -> "revert(uint256,uint256)"
+"14510_setTransactionFeeRate" -> "require(bool,string)"
+"3356__unsafeReadBytesOffset" -> "mload(uint256)"
+"9990_toInt88" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt16" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"6385_constructor" -> "keccak256(bytes)"
+"9990_toUint232" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"2555_tryGetDecimals" -> "returndatasize()"
+"4065_toShortString" -> "revert StringTooLong(string)"
+"9990_toInt24" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt216" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"6385__buildDomainSeparator" -> "abi.encode()"
+"3575__useCheckedNonce" -> "revert InvalidAccountNonce(address,uint256)"
+"2555__safeTransfer" -> "call(uint256,uint256,uint256,uint256,uint256,uint256,uint256)"
+"2555_approveAndCallRelaxed" -> "revert SafeERC20FailedOperation(address)"
+"9990_toInt112" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt120" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"1885_permit" -> "revert ERC2612InvalidSigner(address,address)"
+"9990_toInt32" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"2555__safeApprove" -> "returndatasize()"
+"2555__safeApprove" -> "revert(uint256,uint256)"
+"14510_claimStakingRewards" -> "require(bool,string)"
+"9990_toInt168" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"6556_toDomainTypeHash" -> "keccak256(uint256,uint256)"
+"15935_setTreasury" -> "require(bool,string)"
+"1607__mint" -> "revert ERC20InvalidReceiver(address)"
+"9990_toUint136" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint64" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"2555__safeTransfer" -> "gas()"
+"6158_tryRecoverCalldata" -> "calldataload(uint256)"
+"15935_purchaseProperty" -> "require(bool,string)"
+"12239__insert" -> "revert CheckpointUnorderedInsertion()"
+"2555_tryGetDecimals" -> "mstore(uint256,uint256)"
+"1607__burn" -> "revert ERC20InvalidSender(address)"
+"15935_delistProperty" -> "require(bool,string)"
+"6556_toDomainTypeHash" -> "mstore(uint256,uint256)"
+"2555__safeTransfer" -> "returndatacopy(uint256,uint256,uint256)"
+"14510_getRealEstateIndex" -> "require(bool,string)"
+"5699__unsafeWriteBytesOffset" -> "mstore8(uint256,uint256)"
+"4065_toString" -> "mstore(uint256,uint256)"
+"2555__safeTransferFrom" -> "returndatacopy(uint256,uint256,uint256)"
+"15935_verifyKyc" -> "require(bool,string)"
+"2555__safeTransfer" -> "revert(uint256,uint256)"
+"6556_toDataWithIntendedValidatorHash" -> "keccak256(bytes)"
+"15935_authorizeAgent" -> "require(bool,string)"
+"9990_toUint96" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint216" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"4065_byteLength" -> "revert InvalidShortString()"
+"9990_toInt96" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint120" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"3735__requireNotPaused" -> "revert EnforcedPause()"
+"14510_stake" -> "require(bool,string)"
+"9990_toInt248" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"2555__safeTransferFrom" -> "returndatasize()"
+}"3507_blockNumberClockMode" -> "12513_blockNumber"
+"6385__EIP712Name" -> "4065_toStringWithFallback"
+"810__numCheckpoints" -> "12239_length"
+"14510_getInflationRate" -> "45_latestRoundData"
+"8225_ceilDiv" -> "9990_toUint"
+"12239__upperBinaryLookup" -> "8225_average"
+"4065_toShortStringWithFallback" -> "4189_getStringSlot"
+"810__push" -> "12239_latest"
+"10134_ternary" -> "9990_toUint"
+"8225_trySub" -> "9990_toUint"
+"810_clock" -> "12513_blockNumber"
+"12513_timestamp" -> "9990_toUint48"
+"5699__tryParseHexUintUncheckedBounds" -> "9990_toUint"
+"15935_purchaseProperty" -> "15980_jsdToUsd"
+"12513_get" -> "12513_getFull"
+"14510_getEthUsdPrice" -> "45_latestRoundData"
+"3848__nonReentrantBefore" -> "4189_getUint256Slot"
+"2555_safeIncreaseAllowance" -> "1685_allowance"
+"14510_getRealEstateIndex" -> "45_latestRoundData"
+"5699_equal" -> "3356_equal"
+"8225_sqrt" -> "9990_toUint"
+"2555_approveAndCallRelaxed" -> "892_approveAndCall"
+"2555_transferAndCallRelaxed" -> "892_transferAndCall"
+"3848__nonReentrantAfter" -> "4189_getUint256Slot"
+"8225_mulShr" -> "3627_panic"
+"15935_purchaseProperty" -> "1685_balanceOf"
+"14510__safeGetInflationRate" -> "45_latestRoundData"
+"6385__hashTypedDataV4" -> "6556_toTypedDataHash"
+"6556_toEthSignedMessageHash" -> "5699_toString"
+"8225_tryAdd" -> "9990_toUint"
+"5699_tryParseAddress" -> "9990_toUint"
+"810__getTotalSupply" -> "12239_latest"
+"5699_toStringSigned" -> "10134_abs"
+"8225_ceilDiv" -> "3627_panic"
+"8225_ternary" -> "9990_toUint"
+"810__checkpoints" -> "12239_at"
+"12513__getFullAt" -> "12513_unpack"
+"5699__tryParseIntUncheckedBounds" -> "9990_toUint"
+"3356_clz" -> "8225_clz"
+"15935_updatePropertyValuation" -> "15980_usdToJsd"
+"15935_updatePropertyValuation" -> "15980_getRealEstateIndex"
+"2555_safeDecreaseAllowance" -> "1685_allowance"
+"15935_purchaseProperty" -> "2555_safeTransferFrom"
+"810__validateTimepoint" -> "9990_toUint48"
+"3356_splice" -> "8225_min"
+"8225_log2" -> "9990_toUint"
+"8225_mulShr" -> "9990_toUint"
+"8225_log256" -> "9990_toUint"
+"810__push" -> "12239_push"
+"8225_log10" -> "9990_toUint"
+"8225_modExp" -> "3627_panic"
+"8225_mulDiv" -> "9990_toUint"
+"3356_replace" -> "8225_min"
+"810_CLOCK_MODE" -> "3507_blockNumberClockMode"
+"3356_lastIndexOf" -> "8225_saturatingAdd"
+"12239_upperLookupRecent" -> "8225_sqrt"
+"5699_toHexString" -> "8225_log256"
+"6385_constructor" -> "4065_toShortStringWithFallback"
+"3507_timestampClockMode" -> "955_clock"
+"12513_blockNumber" -> "9990_toUint48"
+"12239__lowerBinaryLookup" -> "8225_average"
+"3848__reentrancyGuardEntered" -> "4189_getUint256Slot"
+"810__transferVotingUnits" -> "9990_toUint208"
+"12513_withUpdate" -> "8225_max"
+"8225_tryMul" -> "9990_toUint"
+"3848_constructor" -> "4189_getUint256Slot"
+"3356_lastIndexOf" -> "8225_min"
+"8225_mulDiv" -> "3627_panic"
+"15935_setTreasury" -> "15980_syncTreasury"
+"15935_listProperty" -> "15980_usdToJsd"
+"810__moveDelegateVotes" -> "9990_toUint208"
+"810_getPastTotalSupply" -> "12239_upperLookupRecent"
+"3507_blockNumberClockMode" -> "955_clock"
+"2555_transferFromAndCallRelaxed" -> "892_transferFromAndCall"
+"1885_permit" -> "6158_recover"
+"3356_clz" -> "8225_min"
+"5699_toString" -> "8225_log10"
+"6385__EIP712Version" -> "4065_toStringWithFallback"
+"810_getPastVotes" -> "12239_upperLookupRecent"
+"3356_slice" -> "8225_min"
+"810_delegateBySig" -> "6158_recover"
+"810__numCheckpoints" -> "9990_toUint32"
+"810_getVotes" -> "12239_latest"
+"12513_withUpdate" -> "12513_get"
+"3507_timestampClockMode" -> "12513_timestamp"
+}

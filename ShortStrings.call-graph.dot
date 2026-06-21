@@ -1,0 +1,26 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_4065_ShortStrings {
+label = "ShortStrings"
+"4065_toShortString" [label="toShortString"]
+"4065_slitherConstructorConstantVariables" [label="slitherConstructorConstantVariables"]
+"4065_byteLengthWithFallback" [label="byteLengthWithFallback"]
+"4065_toString" [label="toString"]
+"4065_toShortStringWithFallback" [label="toShortStringWithFallback"]
+"4065_toStringWithFallback" [label="toStringWithFallback"]
+"4065_byteLength" [label="byteLength"]
+"4065_toShortStringWithFallback" -> "4065_toShortString"
+"4065_toStringWithFallback" -> "4065_toString"
+"4065_toString" -> "4065_byteLength"
+"4065_byteLengthWithFallback" -> "4065_byteLength"
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"mstore(uint256,uint256)" 
+"revert StringTooLong(string)" 
+"revert InvalidShortString()" 
+"4065_byteLength" -> "revert InvalidShortString()"
+"4065_toString" -> "mstore(uint256,uint256)"
+"4065_toShortString" -> "revert StringTooLong(string)"
+}
+}

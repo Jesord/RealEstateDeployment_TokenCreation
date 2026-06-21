@@ -1,0 +1,39 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_12239_Checkpoints {
+label = "Checkpoints"
+"12239_lowerLookup" [label="lowerLookup"]
+"12239__insert" [label="_insert"]
+"12239_upperLookup" [label="upperLookup"]
+"12239_latestCheckpoint" [label="latestCheckpoint"]
+"12239__upperBinaryLookup" [label="_upperBinaryLookup"]
+"12239__unsafeAccess" [label="_unsafeAccess"]
+"12239_length" [label="length"]
+"12239_push" [label="push"]
+"12239_at" [label="at"]
+"12239__lowerBinaryLookup" [label="_lowerBinaryLookup"]
+"12239_upperLookupRecent" [label="upperLookupRecent"]
+"12239_latest" [label="latest"]
+"12239_push" -> "12239__insert"
+"12239_latest" -> "12239__unsafeAccess"
+"12239__insert" -> "12239__unsafeAccess"
+"12239_upperLookupRecent" -> "12239__upperBinaryLookup"
+"12239_upperLookupRecent" -> "12239__unsafeAccess"
+"12239_lowerLookup" -> "12239__unsafeAccess"
+"12239_upperLookup" -> "12239__upperBinaryLookup"
+"12239_upperLookup" -> "12239__unsafeAccess"
+"12239_lowerLookup" -> "12239__lowerBinaryLookup"
+"12239_latestCheckpoint" -> "12239__unsafeAccess"
+"12239__lowerBinaryLookup" -> "12239__unsafeAccess"
+"12239__upperBinaryLookup" -> "12239__unsafeAccess"
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"revert CheckpointUnorderedInsertion()" 
+"mstore(uint256,uint256)" 
+"keccak256(uint256,uint256)" 
+"12239__insert" -> "revert CheckpointUnorderedInsertion()"
+"12239__unsafeAccess" -> "mstore(uint256,uint256)"
+"12239__unsafeAccess" -> "keccak256(uint256,uint256)"
+}
+}

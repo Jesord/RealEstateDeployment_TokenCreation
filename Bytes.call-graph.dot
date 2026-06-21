@@ -1,0 +1,46 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_3356_Bytes {
+label = "Bytes"
+"3356_slice" [label="slice"]
+"3356_toNibbles" [label="toNibbles"]
+"3356_equal" [label="equal"]
+"3356_reverseBytes4" [label="reverseBytes4"]
+"3356_reverseBytes32" [label="reverseBytes32"]
+"3356_splice" [label="splice"]
+"3356_clz" [label="clz"]
+"3356_reverseBytes8" [label="reverseBytes8"]
+"3356_indexOf" [label="indexOf"]
+"3356_reverseBytes16" [label="reverseBytes16"]
+"3356__unsafeReadBytesOffset" [label="_unsafeReadBytesOffset"]
+"3356_reverseBytes2" [label="reverseBytes2"]
+"3356_replace" [label="replace"]
+"3356_concat" [label="concat"]
+"3356_lastIndexOf" [label="lastIndexOf"]
+"3356_splice" -> "3356_splice"
+"3356_lastIndexOf" -> "3356__unsafeReadBytesOffset"
+"3356_indexOf" -> "3356_indexOf"
+"3356_lastIndexOf" -> "3356_lastIndexOf"
+"3356_indexOf" -> "3356__unsafeReadBytesOffset"
+"3356_clz" -> "3356__unsafeReadBytesOffset"
+"3356_replace" -> "3356_replace"
+"3356_slice" -> "3356_slice"
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"mload(uint256)" 
+"mstore(uint256,uint256)" 
+"mcopy(uint256,uint256,uint256)" 
+"keccak256(bytes)" 
+"3356_equal" -> "keccak256(bytes)"
+"3356_concat" -> "mload(uint256)"
+"3356_splice" -> "mstore(uint256,uint256)"
+"3356_splice" -> "mcopy(uint256,uint256,uint256)"
+"3356_concat" -> "mcopy(uint256,uint256,uint256)"
+"3356_slice" -> "mcopy(uint256,uint256,uint256)"
+"3356_replace" -> "mcopy(uint256,uint256,uint256)"
+"3356_toNibbles" -> "mstore(uint256,uint256)"
+"3356__unsafeReadBytesOffset" -> "mload(uint256)"
+"3356_toNibbles" -> "mload(uint256)"
+}
+}

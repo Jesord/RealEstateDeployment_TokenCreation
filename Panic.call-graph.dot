@@ -1,0 +1,15 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_3627_Panic {
+label = "Panic"
+"3627_slitherConstructorConstantVariables" [label="slitherConstructorConstantVariables"]
+"3627_panic" [label="panic"]
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"mstore(uint256,uint256)" 
+"revert(uint256,uint256)" 
+"3627_panic" -> "mstore(uint256,uint256)"
+"3627_panic" -> "revert(uint256,uint256)"
+}
+}

@@ -1,0 +1,77 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_5699_Strings {
+label = "Strings"
+"5699_parseInt" [label="parseInt"]
+"5699__tryParseHexUintUncheckedBounds" [label="_tryParseHexUintUncheckedBounds"]
+"5699__unsafeWriteBytesOffset" [label="_unsafeWriteBytesOffset"]
+"5699_escapeJSON" [label="escapeJSON"]
+"5699_toChecksumHexString" [label="toChecksumHexString"]
+"5699__tryParseUintUncheckedBounds" [label="_tryParseUintUncheckedBounds"]
+"5699__unsafeReadBytesOffset" [label="_unsafeReadBytesOffset"]
+"5699_parseUint" [label="parseUint"]
+"5699_toHexString" [label="toHexString"]
+"5699_parseAddress" [label="parseAddress"]
+"5699_slitherConstructorConstantVariables" [label="slitherConstructorConstantVariables"]
+"5699_tryParseAddress" [label="tryParseAddress"]
+"5699_parseHexUint" [label="parseHexUint"]
+"5699_equal" [label="equal"]
+"5699_toString" [label="toString"]
+"5699_tryParseInt" [label="tryParseInt"]
+"5699_tryParseUint" [label="tryParseUint"]
+"5699__tryParseIntUncheckedBounds" [label="_tryParseIntUncheckedBounds"]
+"5699_toStringSigned" [label="toStringSigned"]
+"5699__tryParseChr" [label="_tryParseChr"]
+"5699_tryParseHexUint" [label="tryParseHexUint"]
+"5699_escapeJSON" -> "5699__unsafeWriteBytesOffset"
+"5699__tryParseUintUncheckedBounds" -> "5699__tryParseChr"
+"5699__tryParseUintUncheckedBounds" -> "5699__unsafeReadBytesOffset"
+"5699_parseAddress" -> "5699_parseAddress"
+"5699_tryParseAddress" -> "5699__unsafeReadBytesOffset"
+"5699_toHexString" -> "5699_toHexString"
+"5699__tryParseIntUncheckedBounds" -> "5699__unsafeReadBytesOffset"
+"5699_parseHexUint" -> "5699_tryParseHexUint"
+"5699_tryParseHexUint" -> "5699__tryParseHexUintUncheckedBounds"
+"5699_parseUint" -> "5699_tryParseUint"
+"5699_parseUint" -> "5699_parseUint"
+"5699_parseInt" -> "5699_tryParseInt"
+"5699__tryParseHexUintUncheckedBounds" -> "5699__tryParseChr"
+"5699_toChecksumHexString" -> "5699_toHexString"
+"5699_tryParseInt" -> "5699__tryParseIntUncheckedBounds"
+"5699__tryParseIntUncheckedBounds" -> "5699_tryParseUint"
+"5699_tryParseAddress" -> "5699_tryParseAddress"
+"5699_tryParseUint" -> "5699__tryParseUintUncheckedBounds"
+"5699_parseAddress" -> "5699_tryParseAddress"
+"5699__tryParseHexUintUncheckedBounds" -> "5699__unsafeReadBytesOffset"
+"5699_parseHexUint" -> "5699_parseHexUint"
+"5699_escapeJSON" -> "5699__unsafeReadBytesOffset"
+"5699_tryParseAddress" -> "5699__tryParseHexUintUncheckedBounds"
+"5699_parseInt" -> "5699_parseInt"
+"5699_toStringSigned" -> "5699_toString"
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"string.concat()" 
+"byte(uint256,uint256)" 
+"revert StringsInvalidAddressFormat()" 
+"keccak256(uint256,uint256)" 
+"revert StringsInsufficientHexLength(uint256,uint256)" 
+"mload(uint256)" 
+"mstore(uint256,uint256)" 
+"revert StringsInvalidChar()" 
+"mstore8(uint256,uint256)" 
+"5699_toStringSigned" -> "string.concat()"
+"5699_toString" -> "mstore8(uint256,uint256)"
+"5699_parseUint" -> "revert StringsInvalidChar()"
+"5699__unsafeReadBytesOffset" -> "mload(uint256)"
+"5699_toString" -> "byte(uint256,uint256)"
+"5699__unsafeWriteBytesOffset" -> "mstore8(uint256,uint256)"
+"5699_escapeJSON" -> "mload(uint256)"
+"5699_parseAddress" -> "revert StringsInvalidAddressFormat()"
+"5699_toHexString" -> "revert StringsInsufficientHexLength(uint256,uint256)"
+"5699_parseInt" -> "revert StringsInvalidChar()"
+"5699_toChecksumHexString" -> "keccak256(uint256,uint256)"
+"5699_parseHexUint" -> "revert StringsInvalidChar()"
+"5699_escapeJSON" -> "mstore(uint256,uint256)"
+}
+}

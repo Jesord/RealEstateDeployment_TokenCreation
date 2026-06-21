@@ -1,0 +1,125 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_193_Ownable {
+label = "Ownable"
+"193_renounceOwnership" [label="renounceOwnership"]
+"193_transferOwnership" [label="transferOwnership"]
+"193_constructor" [label="constructor"]
+"193__checkOwner" [label="_checkOwner"]
+"193_owner" [label="owner"]
+"193__transferOwnership" [label="_transferOwnership"]
+"193_constructor" -> "193__transferOwnership"
+"193_transferOwnership" -> "193__transferOwnership"
+"193__checkOwner" -> "193_owner"
+"193_renounceOwnership" -> "193__transferOwnership"
+"193_transferOwnership" -> "193_onlyOwner"
+"193__checkOwner" -> "193__msgSender"
+"193_renounceOwnership" -> "193_onlyOwner"
+}subgraph cluster_3848_ReentrancyGuard {
+label = "ReentrancyGuard"
+"3848_constructor" [label="constructor"]
+"3848__nonReentrantBeforeView" [label="_nonReentrantBeforeView"]
+"3848__nonReentrantBefore" [label="_nonReentrantBefore"]
+"3848__reentrancyGuardStorageSlot" [label="_reentrancyGuardStorageSlot"]
+"3848__nonReentrantAfter" [label="_nonReentrantAfter"]
+"3848__reentrancyGuardEntered" [label="_reentrancyGuardEntered"]
+"3848__nonReentrantBefore" -> "3848__nonReentrantBeforeView"
+"3848__nonReentrantAfter" -> "3848__reentrancyGuardStorageSlot"
+"3848_constructor" -> "3848__reentrancyGuardStorageSlot"
+"3848__reentrancyGuardEntered" -> "3848__reentrancyGuardStorageSlot"
+"3848__nonReentrantBefore" -> "3848__reentrancyGuardStorageSlot"
+"3848__nonReentrantBeforeView" -> "3848__reentrancyGuardEntered"
+}subgraph cluster_3735_Pausable {
+label = "Pausable"
+"3735__requirePaused" [label="_requirePaused"]
+"3735__unpause" [label="_unpause"]
+"3735_paused" [label="paused"]
+"3735__requireNotPaused" [label="_requireNotPaused"]
+"3735__pause" [label="_pause"]
+"3735__requirePaused" -> "3735_paused"
+"3735__unpause" -> "3735__msgSender"
+"3735__pause" -> "3735__msgSender"
+"3735__requireNotPaused" -> "3735_paused"
+"3735__pause" -> "3735_whenNotPaused"
+"3735__unpause" -> "3735_whenPaused"
+}subgraph cluster_3386_Context {
+label = "Context"
+"3386__msgSender" [label="_msgSender"]
+"3386__msgData" [label="_msgData"]
+"3386__contextSuffixLength" [label="_contextSuffixLength"]
+}subgraph cluster_15935_RealEstateRegistry {
+label = "RealEstateRegistry"
+"15935_listProperty" [label="listProperty"]
+"15935_verifyKyc" [label="verifyKyc"]
+"15935_getProperty" [label="getProperty"]
+"15935_delistProperty" [label="delistProperty"]
+"15935_authorizeAgent" [label="authorizeAgent"]
+"15935_raiseDispute" [label="raiseDispute"]
+"15935_verifyProperty" [label="verifyProperty"]
+"15935_setCountryPriceIndex" [label="setCountryPriceIndex"]
+"15935_pause" [label="pause"]
+"15935_getAgent" [label="getAgent"]
+"15935_deactivateAgent" [label="deactivateAgent"]
+"15935_slitherConstructorVariables" [label="slitherConstructorVariables"]
+"15935_totalProperties" [label="totalProperties"]
+"15935_getPropertyHistory" [label="getPropertyHistory"]
+"15935_updatePropertyValuation" [label="updatePropertyValuation"]
+"15935_addPropertyDocument" [label="addPropertyDocument"]
+"15935_purchaseProperty" [label="purchaseProperty"]
+"15935_setTransactionFeeRate" [label="setTransactionFeeRate"]
+"15935_constructor" [label="constructor"]
+"15935_unpause" [label="unpause"]
+"15935_resolveDispute" [label="resolveDispute"]
+"15935_setTreasury" [label="setTreasury"]
+"15935_getOwnerProperties" [label="getOwnerProperties"]
+"15935_getPropertyDocuments" [label="getPropertyDocuments"]
+"15935_getKycInfo" [label="getKycInfo"]
+"15935_revokeKyc" [label="revokeKyc"]
+"15935_revokeKyc" -> "15935_onlyOwner"
+"15935_setTreasury" -> "15935_onlyOwner"
+"15935_setCountryPriceIndex" -> "15935_onlyOwner"
+"15935_purchaseProperty" -> "15935_whenNotPaused"
+"15935_pause" -> "15935_onlyOwner"
+"15935_authorizeAgent" -> "15935_onlyOwner"
+"15935_constructor" -> "15935_constructor"
+"15935_addPropertyDocument" -> "15935_owner"
+"15935_unpause" -> "15935__unpause"
+"15935_setTransactionFeeRate" -> "15935_onlyOwner"
+"15935_purchaseProperty" -> "15935_nonReentrant"
+"15935_unpause" -> "15935_onlyOwner"
+"15935_deactivateAgent" -> "15935_onlyOwner"
+"15935_pause" -> "15935__pause"
+"15935_listProperty" -> "15935_whenNotPaused"
+"15935_verifyKyc" -> "15935_onlyOwner"
+"15935_resolveDispute" -> "15935_onlyOwner"
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"revert ReentrancyGuardReentrantCall()" 
+"revert OwnableInvalidOwner(address)" 
+"revert OwnableUnauthorizedAccount(address)" 
+"revert ExpectedPause()" 
+"revert EnforcedPause()" 
+"require(bool,string)" 
+"3735__requirePaused" -> "revert ExpectedPause()"
+"15935_deactivateAgent" -> "require(bool,string)"
+"15935_updatePropertyValuation" -> "require(bool,string)"
+"193_transferOwnership" -> "revert OwnableInvalidOwner(address)"
+"15935_constructor" -> "require(bool,string)"
+"193__checkOwner" -> "revert OwnableUnauthorizedAccount(address)"
+"15935_setTransactionFeeRate" -> "require(bool,string)"
+"193_constructor" -> "revert OwnableInvalidOwner(address)"
+"15935_raiseDispute" -> "require(bool,string)"
+"15935_setTreasury" -> "require(bool,string)"
+"15935_addPropertyDocument" -> "require(bool,string)"
+"15935_verifyProperty" -> "require(bool,string)"
+"15935_purchaseProperty" -> "require(bool,string)"
+"15935_delistProperty" -> "require(bool,string)"
+"15935_resolveDispute" -> "require(bool,string)"
+"3848__nonReentrantBeforeView" -> "revert ReentrancyGuardReentrantCall()"
+"15935_listProperty" -> "require(bool,string)"
+"15935_verifyKyc" -> "require(bool,string)"
+"15935_authorizeAgent" -> "require(bool,string)"
+"3735__requireNotPaused" -> "revert EnforcedPause()"
+}
+}

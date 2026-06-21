@@ -1,0 +1,142 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_9990_SafeCast {
+label = "SafeCast"
+"9990_toUint240" [label="toUint240"]
+"9990_toInt16" [label="toInt16"]
+"9990_toInt224" [label="toInt224"]
+"9990_toUint80" [label="toUint80"]
+"9990_toUint224" [label="toUint224"]
+"9990_toUint88" [label="toUint88"]
+"9990_toUint72" [label="toUint72"]
+"9990_toUint96" [label="toUint96"]
+"9990_toUint184" [label="toUint184"]
+"9990_toInt176" [label="toInt176"]
+"9990_toUint16" [label="toUint16"]
+"9990_toInt120" [label="toInt120"]
+"9990_toUint192" [label="toUint192"]
+"9990_toUint112" [label="toUint112"]
+"9990_toInt136" [label="toInt136"]
+"9990_toInt256" [label="toInt256"]
+"9990_toInt88" [label="toInt88"]
+"9990_toInt248" [label="toInt248"]
+"9990_toUint48" [label="toUint48"]
+"9990_toInt144" [label="toInt144"]
+"9990_toInt112" [label="toInt112"]
+"9990_toUint160" [label="toUint160"]
+"9990_toInt152" [label="toInt152"]
+"9990_toInt232" [label="toInt232"]
+"9990_toInt208" [label="toInt208"]
+"9990_toUint40" [label="toUint40"]
+"9990_toUint232" [label="toUint232"]
+"9990_toUint56" [label="toUint56"]
+"9990_toInt8" [label="toInt8"]
+"9990_toInt32" [label="toInt32"]
+"9990_toUint" [label="toUint"]
+"9990_toInt48" [label="toInt48"]
+"9990_toUint104" [label="toUint104"]
+"9990_toInt200" [label="toInt200"]
+"9990_toInt184" [label="toInt184"]
+"9990_toInt24" [label="toInt24"]
+"9990_toUint32" [label="toUint32"]
+"9990_toInt240" [label="toInt240"]
+"9990_toUint152" [label="toUint152"]
+"9990_toUint128" [label="toUint128"]
+"9990_toUint144" [label="toUint144"]
+"9990_toInt56" [label="toInt56"]
+"9990_toInt64" [label="toInt64"]
+"9990_toUint216" [label="toUint216"]
+"9990_toUint136" [label="toUint136"]
+"9990_toUint120" [label="toUint120"]
+"9990_toInt128" [label="toInt128"]
+"9990_toInt168" [label="toInt168"]
+"9990_toUint168" [label="toUint168"]
+"9990_toUint256" [label="toUint256"]
+"9990_toInt192" [label="toInt192"]
+"9990_toUint8" [label="toUint8"]
+"9990_toInt80" [label="toInt80"]
+"9990_toInt40" [label="toInt40"]
+"9990_toInt104" [label="toInt104"]
+"9990_toUint200" [label="toUint200"]
+"9990_toUint176" [label="toUint176"]
+"9990_toUint24" [label="toUint24"]
+"9990_toInt72" [label="toInt72"]
+"9990_toInt160" [label="toInt160"]
+"9990_toUint64" [label="toUint64"]
+"9990_toInt96" [label="toInt96"]
+"9990_toInt216" [label="toInt216"]
+"9990_toUint208" [label="toUint208"]
+"9990_toUint248" [label="toUint248"]
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"revert SafeCastOverflowedUintToInt(uint256)" 
+"revert SafeCastOverflowedIntDowncast(uint8,int256)" 
+"revert SafeCastOverflowedIntToUint(int256)" 
+"revert SafeCastOverflowedUintDowncast(uint8,uint256)" 
+"9990_toUint248" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint88" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint48" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt72" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt64" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt152" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint32" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt48" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint24" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint176" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt144" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt88" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt16" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint144" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint232" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint80" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt104" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt24" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint192" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint112" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt240" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt216" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt56" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint208" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt8" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint128" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint168" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint8" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt184" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt120" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt112" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint104" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint56" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint224" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt32" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint256" -> "revert SafeCastOverflowedIntToUint(int256)"
+"9990_toInt256" -> "revert SafeCastOverflowedUintToInt(uint256)"
+"9990_toInt232" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt168" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint152" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint136" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint64" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt80" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt128" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt176" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint240" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt192" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt136" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint160" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt160" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt40" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt208" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt224" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint96" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint216" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint16" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt200" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toInt96" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint120" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toInt248" -> "revert SafeCastOverflowedIntDowncast(uint8,int256)"
+"9990_toUint200" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint40" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint72" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+"9990_toUint184" -> "revert SafeCastOverflowedUintDowncast(uint8,uint256)"
+}
+}
