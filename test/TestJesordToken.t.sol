@@ -17,11 +17,7 @@ contract MockPriceFeed {
         _updatedAt = block.timestamp;
     }
 
-    function latestRoundData()
-        external
-        view
-        returns (uint80, int256, uint256, uint256, uint80)
-    {
+    function latestRoundData() external view returns (uint80, int256, uint256, uint256, uint80) {
         return (1, _price, block.timestamp, _updatedAt, 1);
     }
 
@@ -146,11 +142,8 @@ contract JesordTokenTest is Test {
      * FAILS IF: Allocations don't match or tokens minted incorrectly
      */
     function test_DeploymentTotalSupply() public view {
-        uint256 expected = token.PUBLIC_SALE_ALLOCATION() +
-            token.ECOSYSTEM_ALLOCATION() +
-            token.RESERVE_ALLOCATION() +
-            token.TEAM_ALLOCATION() +
-            token.ANGEL_ALLOCATION();
+        uint256 expected = token.PUBLIC_SALE_ALLOCATION() + token.ECOSYSTEM_ALLOCATION() + token.RESERVE_ALLOCATION()
+            + token.TEAM_ALLOCATION() + token.ANGEL_ALLOCATION();
         assertEq(token.totalSupply(), token.MAX_SUPPLY());
     }
 
@@ -161,10 +154,7 @@ contract JesordTokenTest is Test {
      * FAILS IF: Public sale tokens not in treasury
      */
     function test_TreasuryReceivesPublicSale() public view {
-        assertGe(
-            token.balanceOf(treasury),
-            token.PUBLIC_SALE_ALLOCATION() - 250_000 * 10 ** 18
-        );
+        assertGe(token.balanceOf(treasury), token.PUBLIC_SALE_ALLOCATION() - 250_000 * 10 ** 18);
     }
 
     /**
@@ -174,10 +164,7 @@ contract JesordTokenTest is Test {
      * FAILS IF: Ecosystem allocation missing or incomplete
      */
     function test_EcosystemReceivesAllocation() public view {
-        assertEq(
-            token.balanceOf(ecosystemWallet),
-            token.ECOSYSTEM_ALLOCATION()
-        );
+        assertEq(token.balanceOf(ecosystemWallet), token.ECOSYSTEM_ALLOCATION());
     }
 
     /**
@@ -602,11 +589,7 @@ contract JesordTokenTest is Test {
      */
     function test_CreateProposal() public {
         vm.prank(user1);
-        token.createProposal(
-            "Lower fee rate to 0.1%",
-            JesordToken.ProposalType.FeeChange,
-            7
-        );
+        token.createProposal("Lower fee rate to 0.1%", JesordToken.ProposalType.FeeChange, 7);
 
         (
             uint256 proposalId,
@@ -635,11 +618,7 @@ contract JesordTokenTest is Test {
 
         vm.prank(poorUser);
         vm.expectRevert("Insufficient JSD");
-        token.createProposal(
-            "Test proposal",
-            JesordToken.ProposalType.FeeChange,
-            7
-        );
+        token.createProposal("Test proposal", JesordToken.ProposalType.FeeChange, 7);
     }
 
     /**
@@ -747,7 +726,7 @@ contract JesordTokenTest is Test {
         vm.prank(owner);
         token.executeProposal(1);
 
-        (, , , , , , bool executed, ) = token.proposals(1);
+        (,,,,,, bool executed,) = token.proposals(1);
 
         assertTrue(executed);
     }

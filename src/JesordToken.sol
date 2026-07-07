@@ -2,23 +2,13 @@
 pragma solidity ^0.8.24;
 
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import {
-    ERC20Burnable
-} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
-import {
-    ERC20Permit
-} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol";
-import {
-    ERC20Votes
-} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Votes.sol";
+import {ERC20Burnable} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+import {ERC20Permit} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol";
+import {ERC20Votes} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Votes.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
-import {
-    ReentrancyGuard
-} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
-import {
-    AggregatorV3Interface
-} from "@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol";
+import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol";
 import {Nonces} from "@openzeppelin/contracts/utils/Nonces.sol";
 
 /**
@@ -27,15 +17,7 @@ import {Nonces} from "@openzeppelin/contracts/utils/Nonces.sol";
  * @dev Staking, burns, vesting, governance, fee collection
  *      Real estate logic lives in RealEstateRegistry.sol
  */
-contract JesordToken is
-    ERC20,
-    ERC20Burnable,
-    ERC20Permit,
-    ERC20Votes,
-    Ownable,
-    ReentrancyGuard,
-    Pausable
-{
+contract JesordToken is ERC20, ERC20Burnable, ERC20Permit, ERC20Votes, Ownable, ReentrancyGuard, Pausable {
     /**
      * address public immutable ethUsdPriceFeed;
      * address public immutable realEstatePriceFeed;
@@ -171,31 +153,17 @@ contract JesordToken is
     event TokensMinted(address indexed to, uint256 amount, string reason);
     event QuarterlyBurn(uint256 quarter, uint256 amount, uint256 totalBurned);
     event FeeCollected(address indexed from, uint256 amount);
-    event VestingCreated(
-        address indexed beneficiary,
-        uint256 amount,
-        uint256 duration
-    );
+    event VestingCreated(address indexed beneficiary, uint256 amount, uint256 duration);
     event VestingClaimed(address indexed beneficiary, uint256 amount);
     event Staked(address indexed staker, uint256 amount, StakingTier tier);
     event RewardClaimed(address indexed staker, uint256 reward);
     event Unstaked(address indexed staker, uint256 amount);
     event ProposalCreated(uint256 indexed proposalId, string description);
-    event VoteCast(
-        uint256 indexed proposalId,
-        address indexed voter,
-        bool support,
-        uint256 weight
-    );
+    event VoteCast(uint256 indexed proposalId, address indexed voter, bool support, uint256 weight);
     event ProposalExecuted(uint256 indexed proposalId);
     event RegistrySet(address indexed registry);
     event TransactionFeeRateUpdated(uint256 indexed newRate);
-    event StakingRewardsUpdated(
-        uint256 bronze,
-        uint256 silver,
-        uint256 gold,
-        uint256 diamond
-    );
+    event StakingRewardsUpdated(uint256 bronze, uint256 silver, uint256 gold, uint256 diamond);
 
     // ─────────────────────────────────────────────
     // CONSTRUCTOR
@@ -212,22 +180,10 @@ contract JesordToken is
     ) ERC20("Jesord", "JSD") ERC20Permit("Jesord") Ownable(msg.sender) {
         // Add zero address checks for all important addresses
         require(_treasury != address(0), "Treasury cannot be zero address");
-        require(
-            _teamWallet != address(0),
-            "Team wallet cannot be zero address"
-        );
-        require(
-            _ecosystemWallet != address(0),
-            "Ecosystem wallet cannot be zero address"
-        );
-        require(
-            _angelWallet != address(0),
-            "Angel wallet cannot be zero address"
-        );
-        require(
-            _reserveWallet != address(0),
-            "Reserve wallet cannot be zero address"
-        );
+        require(_teamWallet != address(0), "Team wallet cannot be zero address");
+        require(_ecosystemWallet != address(0), "Ecosystem wallet cannot be zero address");
+        require(_angelWallet != address(0), "Angel wallet cannot be zero address");
+        require(_reserveWallet != address(0), "Reserve wallet cannot be zero address");
 
         ethUsdPriceFeed = AggregatorV3Interface(_ethUsd);
         realEstatePriceFeed = AggregatorV3Interface(_realEstate);
@@ -244,11 +200,7 @@ contract JesordToken is
         _mint(_ecosystemWallet, ECOSYSTEM_ALLOCATION);
         _mint(_reserveWallet, RESERVE_ALLOCATION);
 
-        emit TokensMinted(
-            _treasury,
-            PUBLIC_SALE_ALLOCATION + LIQUIDITY_ALLOCATION,
-            "Public sale + liquidity"
-        );
+        emit TokensMinted(_treasury, PUBLIC_SALE_ALLOCATION + LIQUIDITY_ALLOCATION, "Public sale + liquidity");
         emit TokensMinted(_ecosystemWallet, ECOSYSTEM_ALLOCATION, "Ecosystem");
         emit TokensMinted(_reserveWallet, RESERVE_ALLOCATION, "Reserve");
 
@@ -283,9 +235,7 @@ contract JesordToken is
     // ─────────────────────────────────────────────
     // NONCES OVERRIDE (Diamond Inheritance Fix)
     // ─────────────────────────────────────────────
-    function nonces(
-        address account
-    ) public view override(ERC20Permit, Nonces) returns (uint256) {
+    function nonces(address account) public view override(ERC20Permit, Nonces) returns (uint256) {
         // ✅ Clear and doesn't shadow
         return super.nonces(account);
     }
@@ -303,24 +253,21 @@ contract JesordToken is
     // ORACLE FUNCTIONS
     // ─────────────────────────────────────────────
     function getEthUsdPrice() public view returns (uint256) {
-        (, int256 price, , uint256 updatedAt, ) = ethUsdPriceFeed
-            .latestRoundData();
+        (, int256 price,, uint256 updatedAt,) = ethUsdPriceFeed.latestRoundData();
         require(block.timestamp - updatedAt < 1 hours, "ETH feed stale");
         require(price > 0, "Invalid price");
         return uint256(price);
     }
 
     function getRealEstateIndex() public view returns (uint256) {
-        (, int256 index, , uint256 updatedAt, ) = realEstatePriceFeed
-            .latestRoundData();
+        (, int256 index,, uint256 updatedAt,) = realEstatePriceFeed.latestRoundData();
         require(block.timestamp - updatedAt < 24 hours, "RE feed stale");
         require(index > 0, "Invalid index");
         return uint256(index);
     }
 
     function getInflationRate() public view returns (uint256) {
-        (, int256 rate, , uint256 updatedAt, ) = inflationFeed
-            .latestRoundData();
+        (, int256 rate,, uint256 updatedAt,) = inflationFeed.latestRoundData();
         require(block.timestamp - updatedAt < 24 hours, "Inflation feed stale");
         require(rate > 0, "Invalid rate");
         return uint256(rate);
@@ -328,13 +275,7 @@ contract JesordToken is
 
     function _safeGetInflationRate() internal view returns (uint256) {
         if (address(inflationFeed) == address(0)) return 0;
-        try inflationFeed.latestRoundData() returns (
-            uint80,
-            int256 rate,
-            uint256,
-            uint256 updatedAt,
-            uint80
-        ) {
+        try inflationFeed.latestRoundData() returns (uint80, int256 rate, uint256, uint256 updatedAt, uint80) {
             if (block.timestamp - updatedAt < 24 hours && rate > 0) {
                 return uint256(rate);
             }
@@ -360,15 +301,10 @@ contract JesordToken is
     function claimVestedTokens() external nonReentrant {
         VestingSchedule storage s = vestingSchedules[msg.sender];
         require(s.isActive, "No schedule");
-        require(
-            block.timestamp >= s.startTime + s.cliffDuration,
-            "Cliff not over"
-        );
+        require(block.timestamp >= s.startTime + s.cliffDuration, "Cliff not over");
 
         uint256 elapsed = block.timestamp - s.startTime;
-        uint256 vested = elapsed >= s.duration
-            ? s.totalAmount
-            : (s.totalAmount * elapsed) / s.duration;
+        uint256 vested = elapsed >= s.duration ? s.totalAmount : (s.totalAmount * elapsed) / s.duration;
 
         uint256 claimable = vested - s.amountClaimed;
         require(claimable > 0, "Nothing to claim");
@@ -378,16 +314,12 @@ contract JesordToken is
         emit VestingClaimed(msg.sender, claimable);
     }
 
-    function claimableVested(
-        address beneficiary
-    ) public view returns (uint256) {
+    function claimableVested(address beneficiary) public view returns (uint256) {
         VestingSchedule memory s = vestingSchedules[beneficiary];
         if (!s.isActive) return 0;
         if (block.timestamp < s.startTime + s.cliffDuration) return 0;
         uint256 elapsed = block.timestamp - s.startTime;
-        uint256 vested = elapsed >= s.duration
-            ? s.totalAmount
-            : (s.totalAmount * elapsed) / s.duration;
+        uint256 vested = elapsed >= s.duration ? s.totalAmount : (s.totalAmount * elapsed) / s.duration;
         return vested - s.amountClaimed;
     }
 
@@ -396,10 +328,7 @@ contract JesordToken is
     // ─────────────────────────────────────────────
     function executeQuarterlyBurn(uint256 burnAmount) external onlyOwner {
         require(block.timestamp >= lastBurnTimestamp + 90 days, "Not due yet");
-        require(
-            totalSupply() - burnAmount >= 100_000_000 * 10 ** 18,
-            "Below 100M floor"
-        );
+        require(totalSupply() - burnAmount >= 100_000_000 * 10 ** 18, "Below 100M floor");
         require(balanceOf(treasury) >= burnAmount, "Insufficient treasury");
 
         _burn(treasury, burnAmount);
@@ -418,11 +347,7 @@ contract JesordToken is
         emit QuarterlyBurn(burnQuarter, amount, totalBurned);
     }
 
-    function mint(
-        address to,
-        uint256 amount,
-        string memory reason
-    ) external onlyOwner {
+    function mint(address to, uint256 amount, string memory reason) external onlyOwner {
         require(totalSupply() + amount <= MAX_SUPPLY, "Exceeds max supply");
         _mint(to, amount);
         emit TokensMinted(to, amount, reason);
@@ -439,8 +364,7 @@ contract JesordToken is
 
         uint256 total = stakes[msg.sender].amount + amount;
         StakingTier tier = _determineTier(total);
-        uint256 rewardRate = _getTierRewardRate(tier) +
-            (_safeGetInflationRate() / 100);
+        uint256 rewardRate = _getTierRewardRate(tier) + (_safeGetInflationRate() / 100);
         uint256 lockup = _getTierLockup(tier);
 
         _transfer(msg.sender, address(this), amount);
@@ -472,8 +396,7 @@ contract JesordToken is
         uint256 elapsed = block.timestamp - info.lastClaimTime;
 
         // ✅ Multiply first (preserves precision)
-        uint256 reward = (info.amount * info.rewardRate * elapsed) /
-            (10000 * 31536000);
+        uint256 reward = (info.amount * info.rewardRate * elapsed) / (10000 * 31536000);
 
         // Rest of function...
     }
@@ -481,10 +404,7 @@ contract JesordToken is
     function unstake(uint256 amount) external nonReentrant {
         StakeInfo storage info = stakes[msg.sender];
         require(info.amount >= amount, "Insufficient stake");
-        require(
-            block.timestamp >= info.stakedAt + info.lockupPeriod,
-            "Lockup not over"
-        );
+        require(block.timestamp >= info.stakedAt + info.lockupPeriod, "Lockup not over");
         _claimStakingRewards(msg.sender);
         info.amount -= amount;
         totalStaked -= amount;
@@ -492,18 +412,14 @@ contract JesordToken is
         emit Unstaked(msg.sender, amount);
     }
 
-    function _determineTier(
-        uint256 amount
-    ) internal pure returns (StakingTier) {
+    function _determineTier(uint256 amount) internal pure returns (StakingTier) {
         if (amount >= DIAMOND_MIN) return StakingTier.Diamond;
         if (amount >= GOLD_MIN) return StakingTier.Gold;
         if (amount >= SILVER_MIN) return StakingTier.Silver;
         return StakingTier.Bronze;
     }
 
-    function _getTierRewardRate(
-        StakingTier tier
-    ) internal view returns (uint256) {
+    function _getTierRewardRate(StakingTier tier) internal view returns (uint256) {
         if (tier == StakingTier.Diamond) return diamondRewardRate;
         if (tier == StakingTier.Gold) return goldRewardRate;
         if (tier == StakingTier.Silver) return silverRewardRate;
@@ -520,15 +436,8 @@ contract JesordToken is
     // ─────────────────────────────────────────────
     // GOVERNANCE
     // ─────────────────────────────────────────────
-    function createProposal(
-        string memory description,
-        ProposalType proposalType,
-        uint256 votingDays
-    ) external {
-        require(
-            balanceOf(msg.sender) >= PROPOSAL_THRESHOLD,
-            "Insufficient JSD"
-        );
+    function createProposal(string memory description, ProposalType proposalType, uint256 votingDays) external {
+        require(balanceOf(msg.sender) >= PROPOSAL_THRESHOLD, "Insufficient JSD");
         require(votingDays >= 3 && votingDays <= 30, "Invalid period");
 
         _proposalIdCounter++;
@@ -575,19 +484,10 @@ contract JesordToken is
     // ─────────────────────────────────────────────
     // TRANSFER OVERRIDE
     // ─────────────────────────────────────────────
-    function _update(
-        address from,
-        address to,
-        uint256 amount
-    ) internal override(ERC20, ERC20Votes) {
-        bool exempt = (from == address(0) ||
-            to == address(0) ||
-            from == address(this) ||
-            to == address(this) ||
-            from == treasury ||
-            to == treasury ||
-            from == realEstateRegistry ||
-            to == realEstateRegistry);
+    function _update(address from, address to, uint256 amount) internal override(ERC20, ERC20Votes) {
+        bool exempt =
+            (from == address(0) || to == address(0) || from == address(this) || to == address(this) || from == treasury
+                || to == treasury || from == realEstateRegistry || to == realEstateRegistry);
 
         if (exempt) {
             super._update(from, to, amount);
@@ -622,12 +522,7 @@ contract JesordToken is
         treasury = newTreasury;
     }
 
-    function setStakingRewards(
-        uint256 _bronze,
-        uint256 _silver,
-        uint256 _gold,
-        uint256 _diamond
-    ) external onlyOwner {
+    function setStakingRewards(uint256 _bronze, uint256 _silver, uint256 _gold, uint256 _diamond) external onlyOwner {
         bronzeRewardRate = _bronze;
         silverRewardRate = _silver;
         goldRewardRate = _gold;
@@ -646,15 +541,11 @@ contract JesordToken is
     // ─────────────────────────────────────────────
     // VIEW
     // ─────────────────────────────────────────────
-    function getStakeInfo(
-        address staker
-    ) external view returns (StakeInfo memory) {
+    function getStakeInfo(address staker) external view returns (StakeInfo memory) {
         return stakes[staker];
     }
 
-    function pendingStakingRewards(
-        address user
-    ) external view returns (uint256) {
+    function pendingStakingRewards(address user) external view returns (uint256) {
         StakeInfo memory info = stakes[user];
 
         if (info.amount == 0) return 0;
@@ -662,8 +553,7 @@ contract JesordToken is
         uint256 elapsed = block.timestamp - info.lastClaimTime;
 
         // ✅ Multiply first (preserves precision)
-        uint256 reward = (info.amount * info.rewardRate * elapsed) /
-            (10000 * 31536000);
+        uint256 reward = (info.amount * info.rewardRate * elapsed) / (10000 * 31536000);
 
         return reward;
     }
